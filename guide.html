@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filing, Service &amp; Tracking</title>
+<meta name="description" content="A personalized, step-by-step plan for filing a Massachusetts public records complaint in Superior Court (e-file or in person), serving the defendant by sheriff or certified mail, and tracking the case day to day.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<main>
+<div class="layout">
+  <nav class="stepnav" id="gnav" aria-label="Plan sections"></nav>
+  <div class="content">
+    <div id="gIntro"></div>
+    <div class="card">
+      <h2 style="margin-top:0">🗓️ Your case at a glance</h2>
+      <div class="grid">
+        <div class="field"><label for="gFiled" data-help="The day the clerk accepted your complaint (the docket date). Before you file, use the date you plan to file; the 90-day service deadline counts from filing.">Filing date</label><input type="date" id="gFiled"></div>
+        <div class="field"><label for="gServed" data-help="The day the defendant was served: the date on the sheriff's return of service, or the delivery date on the certified mail receipt. For a state agency, use the later of the two services (Attorney General and agency).">Service date</label><input type="date" id="gServed"></div>
+        <div class="field"><label for="gDocket" data-help="The civil action number the clerk assigns, for example 2684CV01234. You need it to look up the case on MassCourts and on every paper you file.">Docket number</label><input type="text" id="gDocket"></div>
+        <div class="field"><label for="gMotion" data-help="If the defendant served you with a motion (Superior Court Rule 9A), enter the date you received it. You have 10 days to serve your opposition, plus 3 if it came by mail.">Date a motion was served on you</label><input type="date" id="gMotion"></div>
+        <div class="field full"><label class="check" for="gMailed"><input type="checkbox" id="gMailed"><span><b class="check-label">The motion came by mail (adds 3 days)</b></span></label></div>
+      </div>
+      <div class="timeline" id="gTimeline"></div>
+      <div class="btnrow"><button type="button" class="btn" id="gIcs">📅 Add these dates to my calendar (.ics)</button><button type="button" class="btn" id="gTxt">📄 Download plan as text</button><button type="button" class="btn" onclick="window.print()">🖨️ Print</button></div>
+    </div>
+    <div id="gPlan"></div>
+    <div class="card" id="log">
+      <h2 style="margin-top:0">📒 Case log</h2>
+      <p class="hint">Write one line every time something happens: date, what arrived or what you did, and what is due next. Saved in this browser only.</p>
+      <div class="grid">
+        <div class="field"><label for="lDate">Date</label><input type="date" id="lDate"></div>
+        <div class="field"><label for="lDue">Next due date (optional)</label><input type="date" id="lDue"></div>
+        <div class="field full"><label for="lWhat">What happened</label><input type="text" id="lWhat"></div>
+      </div>
+      <div class="btnrow"><button type="button" class="btn primary" id="lAdd">＋ Add to log</button><button type="button" class="btn" id="lCsv">⬇️ Download log (.csv)</button></div>
+      <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Date</th><th>What happened</th><th>Next due</th><th></th></tr></thead><tbody id="lRows"></tbody></table></div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/form.js"></script>
+<script src="assets/js/complaint.js"></script>
+<script src="assets/js/plan.js"></script>
+<script src="assets/js/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Records Complaint Builder</title>
+<meta name="description" content="Build a Massachusetts Superior Court complaint to enforce the Public Records Law (G.L. c. 66, §§ 10, 10A) against any agency or municipality, with a prefilled civil action cover sheet, exhibit binder, and filing, service and tracking guidance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%9B%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<main>
+  <div class="layout with-side">
+    <nav class="stepnav" id="stepnav" aria-label="Builder steps"></nav>
+    <div class="content">
+      <div class="good" style="margin-top:0">
+        <p><b>👋 Start here.</b> Answer the questions step by step. Every field has a <b>?</b> button explaining what it means and what to put there. Your answers save automatically in this browser. Use <b>Save draft file</b> to keep a copy or move to another computer.</p>
+        <p>No account, no server: nothing you type or upload leaves your device. When you finish, download the complaint, the prefilled cover sheet, the exhibit binder, or everything as one ZIP.</p>
+      </div>
+      <form id="form" onsubmit="return false" novalidate></form>
+      <input type="file" id="draftInput" accept="application/json,.json" hidden>
+    </div>
+    <aside class="side" aria-label="Status and tools">
+      <div class="card">
+        <h3>Draft status</h3>
+        <span class="pill" id="statusPill">Checking…</span>
+        <ul class="missing" id="missingList"></ul>
+        <button type="button" class="btn small" id="sidePreview" style="margin-top:8px">👀 Preview complaint</button>
+      </div>
+      <div class="card">
+        <h3 class="lbl" data-help="Deadlines are estimated by counting business days (Monday–Friday, excluding Massachusetts legal holidays). The day of receipt is not counted. Offices that close unexpectedly (for example, for a storm) do not count either, so confirm closures.">Key deadlines</h3>
+        <div id="deadlines"></div>
+      </div>
+      <div class="card hidden" id="feeCard">
+        <h3 class="lbl" data-help="Applies G.L. c. 66, § 10(d)–(e) to the numbers you entered in Step 5: free hours (2 for municipalities over 20,000; 4 for agencies), a $25/hour cap, no charge for redaction time without Supervisor approval, 5 cents per page for black-and-white copies, and $0 if there was no timely § 10(b) response.">Fee check</h3>
+        <div id="feeOut" class="calc-out"></div>
+      </div>
+      <div class="card">
+        <h3>Need the other tools?</h3>
+        <p><a href="spr.html">📨 Build an SPR appeal</a>: often a fast, free first step.</p>
+        <p><a href="primer.html">📚 Read the law primer</a>: exemptions, fees, deadlines, texts and private devices.</p>
+        <p><a href="guide.html">🧭 Filing, service &amp; tracking</a>: your personalized plan.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/form.js"></script>
+<script src="assets/js/builder-schema.js"></script>
+<script src="assets/js/complaint.js"></script>
+<script src="assets/js/outputs.js"></script>
+<script src="assets/js/plan.js"></script>
+<script src="assets/js/builder.js"></script>
+</body>
+</html>

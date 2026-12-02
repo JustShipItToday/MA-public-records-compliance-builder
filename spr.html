@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPR Appeal Builder</title>
+<meta name="description" content="Build a petition to the Massachusetts Supervisor of Records (G.L. c. 66, § 10A(a); 950 CMR 32.08), a noncompliance letter after an SPR order, or a notice letter before suit, with the required attachments, cc to the records access officer, and a ready-to-send email.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<main>
+  <div class="layout with-side">
+    <nav class="stepnav" id="stepnav" aria-label="Builder steps"></nav>
+    <div class="content">
+      <div class="good" style="margin-top:0">
+        <p><b>📨 How an SPR appeal works, in 30 seconds.</b> You email a short written petition to the Supervisor of Records at <b>pre@sec.state.ma.us</b>, attach your request and every response (with full email headers), and <b>copy the records access officer</b>. That copy is required (950 CMR 32.08(1)(g)). The Supervisor must issue a written determination within <b>10 business days</b> of receiving it (G.L. c. 66, § 10A(a)).</p>
+        <p>Deadline: within <b>90 calendar days</b> of the custodian's response, or of your request if there was no response (950 CMR 32.08(1)(c)–(d)). Oral requests cannot be appealed, so put requests in writing.</p>
+      </div>
+      <form id="form" onsubmit="return false" novalidate></form>
+    </div>
+    <aside class="side" aria-label="Status and tools">
+      <div class="card">
+        <h3>Letter status</h3>
+        <span class="pill" id="statusPill">Checking…</span>
+        <ul class="missing" id="missingList"></ul>
+      </div>
+      <div class="card">
+        <h3 class="lbl" data-help="Business days skip Saturdays, Sundays and Massachusetts legal holidays; the day the request was received is not counted. The 90-day appeal window is counted in calendar days.">Key dates</h3>
+        <div id="sDeadlines"></div>
+      </div>
+      <div class="card">
+        <h3>Where it goes</h3>
+        <p class="opt" style="font-size:13.5px;color:var(--ink)"><b>Supervisor of Records</b><br>Division of Public Records<br>One Ashburton Place, Room 1719<br>Boston, MA 02108<br>📧 pre@sec.state.ma.us<br>☎️ (617) 727-2832</p>
+        <p class="opt">Look up any appeal's status on the Secretary's <a href="https://www.sec.state.ma.us/AppealsWeb/AppealsStatus.aspx" target="_blank" rel="noopener">appeals status page</a>.</p>
+      </div>
+      <div class="card">
+        <h3>After the determination</h3>
+        <p class="opt" style="font-size:13.5px;color:var(--ink)">Most orders give the custodian <b>10 business days</b> to comply. If it doesn't, send the noncompliance letter (choose it in Step 1) and consider the <a href="index.html">🏗️ Complaint Builder</a>. A requester may sue under § 10A(c) whether or not an appeal was filed.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/form.js"></script>
+<script src="assets/js/outputs.js"></script>
+<script src="assets/js/spr.js"></script>
+</body>
+</html>

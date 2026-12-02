@@ -29,15 +29,12 @@ There is no server and no account. Answers are saved in the browser's `localStor
 
 The repository includes `.nojekyll`, so files are served exactly as committed.
 
-## Run locally
+## Run it on your own computer (no internet needed)
 
-The cover sheet is loaded with `fetch()`, which browsers block for `file://` pages, so use any local web server:
+1. Download the ZIP (on GitHub: **Code → Download ZIP**) and unzip it.
+2. Double-click **`index.html`**. That's it. Every page, the cover sheet, PDFs, the exhibit binder and the ZIP package all work offline.
 
-```bash
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
+Your drafts are saved in that browser for that folder. If you move the folder, use **Save draft file** first and **Load draft file** afterward.
 
 ## How it is built
 

@@ -119,9 +119,14 @@ window.PROut = (function () {
 
   /* ---------- Prefilled civil action cover sheet (overlay on the official form) ---------- */
   async function coverSheet(info) {
-    const res = await fetch('assets/forms/superior-court-civil-action-cover-sheet-SC0001.pdf');
-    if (!res.ok) throw new Error('Could not load the cover sheet form (' + res.status + '). If you opened this page from your computer\'s files, use the GitHub Pages site or a local web server instead.');
-    const doc = await PDFDocument.load(await res.arrayBuffer());
+    let bytes;
+    if (window.COVER_SHEET_B64) bytes = Uint8Array.from(atob(window.COVER_SHEET_B64), c => c.charCodeAt(0));
+    else {
+      const res = await fetch('assets/forms/superior-court-civil-action-cover-sheet-SC0001.pdf');
+      if (!res.ok) throw new Error('Could not load the cover sheet form (' + res.status + ').');
+      bytes = await res.arrayBuffer();
+    }
+    const doc = await PDFDocument.load(bytes);
     const F = await doc.embedFont(StandardFonts.Helvetica), FB = await doc.embedFont(StandardFonts.HelveticaBold);
     const p = doc.getPage(0); const H = p.getHeight();
     const put = (t, x, top, sz, font, maxW) => { if (!t) return; const s = sz || 8; wrap(t, font || F, s, maxW || 240).slice(0, 4).forEach((ln, i) => p.drawText(ln, { x, y: H - top - i * (s + 2), size: s, font: font || F, color: rgb(0.05, 0.1, 0.45) })); };

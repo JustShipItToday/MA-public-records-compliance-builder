@@ -6,13 +6,13 @@
   chrome('guide', 'Filing, Service & Tracking', 'Your step-by-step plan: where to file, e-filing or in person, getting the summons, serving by sheriff or certified mail, and what to watch every day once the case is moving. Things are slow, and then they happen very fast.');
 
   const s = store.get('pr-builder-v1', null);
-  const g = Object.assign({ filed: '', served: '', docket: '', motion: '', mailed: false, log: [] }, store.get('pr-guide-v1', {}));
+  const g = Object.assign({ filed: '', served: '', docket: '', motion: '', mailed: false, sj: false, log: [] }, store.get('pr-guide-v1', {}));
   if (!g.filed && s && s.plannedFileDate) g.filed = s.plannedFileDate;
   const save = () => store.set('pr-guide-v1', g);
 
   const di = s ? C.defInfo(s) : null;
   $('#gIntro').innerHTML = s && s.defName
-    ? `<div class="good" style="margin-top:0"><p><b>Personalized for:</b> ${esc(s.isMinor ? (s.minorInitials || '') + ', a minor, by next friend ' + (s.nextFriendName || '') : s.plaintiffName || 'you')} v. ${esc(s.defName)}${di && di.county ? ` · <b>${esc(di.county)} Superior Court</b>` : ''}. This plan reads your Complaint Builder answers saved in this browser. Change them in the <a href="index.html">🏗️ Complaint Builder</a>.</p></div>`
+    ? `<div class="good" style="margin-top:0"><p><b>Personalized for:</b> ${esc(s.plaintiffName ? window.PRComplaint.captionName(s) : 'you')} v. ${esc(s.defName)}${di && di.county ? ` · <b>${esc(di.county)} Superior Court</b>` : ''}. This plan reads your Complaint Builder answers saved in this browser. Change them in the <a href="index.html">🏗️ Complaint Builder</a>.</p></div>`
     : '<div class="notice" style="margin-top:0"><p><b>No Complaint Builder draft found in this browser,</b> so this is the general plan. Fill in Steps 1–2 of the <a href="index.html">🏗️ Complaint Builder</a> (who you are and who the defendant is) to get the exact courthouse, sheriff and service method for your case.</p></div>';
 
   const plan = P.plan(s || { repMode: 'self', defType: '', requests: [] });
@@ -26,7 +26,8 @@
     const out = []; const f = parseISO(g.filed), sv = parseISO(g.served), m = parseISO(g.motion);
     if (f) { out.push(['Complaint filed', f, 'Keep the clerk-stamped first page or the eFileMA acceptance email.']); out.push(['Last day to serve the defendant (Rule 4(j))', addCalendarDays(f, 90), 'File proof of service right after. If service is not made within 90 days, the case can be dismissed unless you show good cause; ask for more time before the deadline if needed.']); }
     if (sv) { out.push(['Defendant served', sv, 'File the return of service or your affidavit of service with the green card / USPS proof.']); out.push(['Answer or Rule 12 motion due (20 days after service, Rule 12(a))', addCalendarDays(sv, 20), 'If nothing arrives and nothing is on the docket, you may request a default under Rule 55(a). Expect a lawyer for the defendant to appear first and perhaps ask for more time.']); }
-    if (m) out.push([`Your Rule 9A opposition must be SERVED on the other side (10 days${g.mailed ? ' + 3 for mail' : ''})`, addCalendarDays(m, 10 + (g.mailed ? 3 : 0)), 'Serve it on the moving party, not the court; the moving party files the whole package. Read Superior Court Rule 9A for the details, including the longer schedule for summary judgment.']);
+    if (m) { const base = g.sj ? 21 : 10; let due = addCalendarDays(m, base + (g.mailed ? 3 : 0)); while (!window.PR.isBusinessDay(due)) due = addCalendarDays(due, 1);
+      out.push([`Your Rule 9A opposition must be SERVED on the other side (${base} days${g.mailed ? ' + 3 for mail or email' : ''}; a weekend or holiday rolls to the next business day)`, due, g.sj ? 'Serve your opposition, your response to their statement of material facts (paragraph by paragraph, citing your exhibits), and any affidavits on the moving party (Rule 9A(b)(2) and (b)(5)). Facts you do not properly dispute are deemed admitted. The Motions page builds the papers.' : 'Serve it on the moving party, not the court; the moving party files the whole package within 10 days after your opposition arrives (Rule 9A(b)(4)). The Motions page builds the opposition.']); }
     return out.sort((a, b) => a[1] - b[1]);
   }
   function renderTimeline() {
@@ -36,7 +37,13 @@
     $('#gDocket').value = g.docket;
   }
   const bind = (id, key, prop) => { const el = $('#' + id); el[prop || 'value'] = g[key] || (prop ? false : ''); el.addEventListener(prop ? 'change' : 'input', () => { g[key] = el[prop || 'value']; save(); renderTimeline(); }); };
-  bind('gFiled', 'filed'); bind('gServed', 'served'); bind('gDocket', 'docket'); bind('gMotion', 'motion'); bind('gMailed', 'mailed', 'checked');
+  bind('gFiled', 'filed'); bind('gServed', 'served'); bind('gDocket', 'docket'); bind('gMotion', 'motion'); bind('gMailed', 'mailed', 'checked'); bind('gSJ', 'sj', 'checked');
+  /* Town -> county lookup */
+  const M = window.PRMUNIS || {}; const towns = []; Object.keys(M).forEach(c => M[c].forEach(t => towns.push(t.replace('*', ''))));
+  $('#gTownList').innerHTML = towns.sort().map(t => `<option value="${t}">`).join('');
+  $('#gTown').addEventListener('input', () => { const hit = D.countyOf($('#gTown').value); const out = $('#gTownOut');
+    if (!hit || hit.town.toLowerCase() !== $('#gTown').value.trim().toLowerCase().replace(/^(town|city) of /, '')) { out.textContent = $('#gTown').value.trim() ? 'Keep typing… pick a name from the list.' : ''; return; }
+    const C = D.COUNTIES[hit.county]; out.innerHTML = `<b>${hit.town}</b> is a ${hit.city ? 'city' : 'town'} in <b>${hit.county} County</b>. Sue in the ${C.court}, ${C.addr}${C.phone ? ' · Civil clerk: ' + C.phone : ''}.`; });
   renderTimeline();
 
   /* Calendar export (.ics), all-day events */

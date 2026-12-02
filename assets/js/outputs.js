@@ -55,7 +55,7 @@ window.PROut = (function () {
       if (b.t === 'caption') {
         center('COMMONWEALTH OF MASSACHUSETTS', Bd); y -= 30;
         draw(`${(b.county || '').toUpperCase()}, ss.`, M); draw('SUPERIOR COURT DEPARTMENT', W - M - Bd.widthOfTextAtSize('SUPERIOR COURT DEPARTMENT', size), Bd); y -= sgl;
-        draw('CIVIL ACTION NO. ____________', W - M - R.widthOfTextAtSize('CIVIL ACTION NO. ____________', size)); y -= 26;
+        const dk = 'CIVIL ACTION NO. ' + (b.docket || '____________'); draw(dk, W - M - R.widthOfTextAtSize(safe(dk), size)); y -= 26;
         const left = []; wrap(b.plaintiff.toUpperCase() + ',', R, size, 260).forEach(l => left.push(l)); left.push('            Plaintiff,'); left.push(''); left.push('v.'); left.push('');
         b.defendants.forEach((d, i) => wrap(d.toUpperCase() + (i < b.defendants.length - 1 ? ' and' : ','), R, size, 260).forEach(l => left.push(l)));
         left.push('            ' + (b.plural ? 'Defendants.' : 'Defendant.'));
@@ -63,7 +63,9 @@ window.PROut = (function () {
         y -= 18; continue;
       }
       if (b.t === 'title') { wrap(b.text, Bd, size, CW - 40).forEach(l => { need(sgl); center(l, Bd); y -= sgl; }); y -= 4; continue; }
-      if (b.t === 'p' && b.center) { need(sgl); center(b.text, R); y -= 26; continue; }
+      if (b.t === 'p' && b.center) { wrap(b.text, b.bold ? Bd : R, size, CW).forEach(l => { need(sgl); center(l, b.bold ? Bd : R); y -= sgl; }); y -= 12; continue; }
+      if (b.t === 'pb') { newPage(); continue; }
+      if (b.t === 'p' && (b.flush || b.single)) { para(b.text, { first: b.flush ? 0 : 36, lh: b.single ? sgl : dbl, font: b.bold ? Bd : R, gapAfter: b.single ? 8 : 0 }); continue; }
       if (b.t === 'h') { need(dbl * 2); y -= 6; center(b.text, Bd); y -= dbl; continue; }
       if (b.t === 'sub') { need(dbl * 2); wrap(b.text, Bd, size, CW).forEach(l => { draw(l, M, Bd); y -= sgl + 4; }); y -= 6; continue; }
       if (b.t === 'np') { para(`${b.n}.  ${b.text}`, { first: 36 }); continue; }
@@ -72,11 +74,12 @@ window.PROut = (function () {
       if (b.t === 'sig') {
         need(200); y -= 10;
         const x = M + 252;
-        draw('Respectfully submitted,', x); y -= sgl * 1.5;
-        b.by.split('\n').forEach(l => { draw(l, x); y -= sgl; });
+        const lead = b.lead == null ? 'Respectfully submitted,' : b.lead;
+        if (lead) { wrap(lead, R, size, W - M - x).forEach(l => { draw(l, x); y -= sgl; }); y -= sgl * 0.5; }
+        (b.by || '').split('\n').filter(Boolean).forEach(l => { draw(l, x); y -= sgl; });
         y -= 26; page.drawLine({ start: { x, y: y + 10 }, end: { x: W - M, y: y + 10 }, thickness: 0.7, color: rgb(0, 0, 0) });
         b.lines.forEach(l => { wrap(l, R, size, W - M - x).forEach(w => { need(sgl); draw(w, x); y -= sgl; }); });
-        y -= 8; draw('Dated: ____________________', x); y -= sgl * 2;
+        y -= 8; if (b.noDate !== true) draw('Dated: ' + (b.date || '____________________'), x); y -= sgl * 2;
         continue;
       }
       if (b.t === 'verify') {
@@ -102,15 +105,18 @@ window.PROut = (function () {
     const e = window.PR.esc; const parts = [];
     blocks.forEach(b => {
       if (b.t === 'caption') {
-        parts.push(`<p align=center><b>COMMONWEALTH OF MASSACHUSETTS</b></p><table width="100%" style="border-collapse:collapse"><tr><td>${e((b.county || '').toUpperCase())}, ss.</td><td align=right><b>SUPERIOR COURT DEPARTMENT</b><br>CIVIL ACTION NO. ____________</td></tr></table><br>`);
+        parts.push(`<p align=center><b>COMMONWEALTH OF MASSACHUSETTS</b></p><table width="100%" style="border-collapse:collapse"><tr><td>${e((b.county || '').toUpperCase())}, ss.</td><td align=right><b>SUPERIOR COURT DEPARTMENT</b><br>CIVIL ACTION NO. ${e(b.docket || '____________')}</td></tr></table><br>`);
         parts.push(`<table style="border-collapse:collapse"><tr><td width="330" style="border-right:1px solid #000;padding-right:12px">${e(b.plaintiff.toUpperCase())},<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Plaintiff,<br><br>v.<br><br>${b.defendants.map(d => e(d.toUpperCase())).join(' and<br>')},<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${b.plural ? 'Defendants.' : 'Defendant.'}</td><td></td></tr></table><br>`);
       } else if (b.t === 'title') parts.push(`<p align=center><b>${e(b.text)}</b></p>`);
       else if (b.t === 'h') parts.push(`<p align=center><b>${e(b.text)}</b></p>`);
       else if (b.t === 'sub') parts.push(`<p><b>${e(b.text)}</b></p>`);
       else if (b.t === 'np') parts.push(`<p class=body>${b.n}.&nbsp;&nbsp;${e(b.text)}</p>`);
-      else if (b.t === 'p') parts.push(`<p class=body${b.center ? ' align=center' : ''}>${e(b.text)}</p>`);
+      else if (b.t === 'pb') parts.push('<br style="page-break-before:always">');
+      else if (b.t === 'p' && b.center) parts.push(`<p align=center>${b.bold ? '<b>' + e(b.text) + '</b>' : e(b.text)}</p>`);
+      else if (b.t === 'p' && (b.flush || b.single)) parts.push(`<p style="margin:0 0 8pt 0;${b.flush ? '' : 'text-indent:.5in;'}line-height:${b.single ? '115%' : '200%'}">${b.bold ? '<b>' + e(b.text) + '</b>' : e(b.text)}</p>`);
+      else if (b.t === 'p') parts.push(`<p class=body>${e(b.text)}</p>`);
       else if (b.t === 'li') parts.push(`<p class=li>${b.mark}.&nbsp;&nbsp;${e(b.text)}</p>`);
-      else if (b.t === 'sig') parts.push(`<p style="margin-left:3.5in">Respectfully submitted,<br>${e(b.by).replace(/\n/g, '<br>')}<br><br><br>______________________________<br>${b.lines.map(e).join('<br>')}<br>Dated: ____________________</p>`);
+      else if (b.t === 'sig') { const lead = b.lead == null ? 'Respectfully submitted,' : b.lead; parts.push(`<p style="margin-left:3.5in">${lead ? e(lead) + '<br>' : ''}${b.by ? e(b.by).replace(/\n/g, '<br>') + '<br>' : ''}<br><br>______________________________<br>${b.lines.map(e).join('<br>')}${b.noDate === true ? '' : '<br>Dated: ' + e(b.date || '____________________')}</p>`); }
       else if (b.t === 'verify') parts.push(`<br style="page-break-before:always"><p align=center><b>VERIFICATION</b></p><p class=body>I, ${e(b.name)}, declare under the penalties of perjury that I have read the foregoing Verified Complaint and that the facts stated in it are true to the best of my personal knowledge, except for those facts stated on information and belief, which I believe to be true.</p><p style="margin-left:3.5in"><br><br>______________________________<br>${e(b.name)}<br>Dated: ____________________</p>`);
     });
     if (meta.exhibits && meta.exhibits.length) parts.push(`<br style="page-break-before:always"><p align=center><b>EXHIBITS</b></p>${meta.exhibits.map(x => `<p>Exhibit ${e(x.label)}: ${e(x.desc)}</p>`).join('')}`);
@@ -159,7 +165,7 @@ window.PROut = (function () {
   async function exhibitBinder(items, onProgress) {
     const out = await PDFDocument.create();
     const F = await out.embedFont(StandardFonts.Helvetica), FB = await out.embedFont(StandardFonts.HelveticaBold), Mono = await out.embedFont(StandardFonts.Courier);
-    const problems = []; let bates = 0;
+    const problems = []; let bates = 0; const ranges = [];
     const stamp = (pg, label, i, n) => {
       const { width } = pg.getSize(); bates++;
       const t = `Exhibit ${label} - page ${i} of ${n}    PL-${String(bates).padStart(4, '0')}`;
@@ -197,9 +203,9 @@ window.PROut = (function () {
         problems.push(`${it.file.name}: could not be read (${err.message}). If it is password-protected, print it to a new PDF and try again.`);
         const pg = out.addPage([612, 792]); wrap('This exhibit (' + it.file.name + ') could not be read automatically. Replace this page with a printed copy before filing.', F, 12, 480).forEach((l, i) => pg.drawText(l, { x: 66, y: 700 - i * 16, size: 12, font: F })); added.push(pg);
       }
-      added.forEach((pg, i) => stamp(pg, it.label, i + 1, added.length));
+      const first = bates + 1; added.forEach((pg, i) => stamp(pg, it.label, i + 1, added.length)); ranges.push({ label: it.label, range: added.length > 1 ? `PL-${String(first).padStart(4, '0')} to PL-${String(bates).padStart(4, '0')}` : `PL-${String(first).padStart(4, '0')}` });
     }
-    return { bytes: await out.save(), problems };
+    return { bytes: await out.save(), problems, ranges };
   }
 
   /* ---------- Letters (SPR appeal, compliance letters): single-spaced business letter ---------- */

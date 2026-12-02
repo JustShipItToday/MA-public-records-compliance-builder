@@ -20,8 +20,10 @@
         <div class="field"><label for="gFiled" data-help="The day the clerk accepted your complaint (the docket date). Before you file, use the date you plan to file; the 90-day service deadline counts from filing.">Filing date</label><input type="date" id="gFiled"></div>
         <div class="field"><label for="gServed" data-help="The day the defendant was served: the date on the sheriff's return of service, or the delivery date on the certified mail receipt. For a state agency, use the later of the two services (Attorney General and agency).">Service date</label><input type="date" id="gServed"></div>
         <div class="field"><label for="gDocket" data-help="The civil action number the clerk assigns, for example 2684CV01234. You need it to look up the case on MassCourts and on every paper you file.">Docket number</label><input type="text" id="gDocket"></div>
-        <div class="field"><label for="gMotion" data-help="If the defendant served you with a motion (Superior Court Rule 9A), enter the date you received it. You have 10 days to serve your opposition, plus 3 if it came by mail.">Date a motion was served on you</label><input type="date" id="gMotion"></div>
-        <div class="field full"><label class="check" for="gMailed"><input type="checkbox" id="gMailed"><span><b class="check-label">The motion came by mail (adds 3 days)</b></span></label></div>
+        <div class="field"><label for="gMotion" data-help="If the defendant served you with a motion (Superior Court Rule 9A), enter the date you received it. You have 10 days to serve your opposition (21 days for a summary judgment motion), plus 3 days if it was served by mail or email (Rule 9A(b)(3)).">Date a motion was served on you</label><input type="date" id="gMotion"></div>
+        <div class="field"><label class="check" for="gMailed"><input type="checkbox" id="gMailed"><span><b class="check-label">It came by mail or email (adds 3 days)</b></span></label></div>
+        <div class="field"><label class="check" for="gSJ"><input type="checkbox" id="gSJ"><span><b class="check-label">It is a summary judgment motion (21 days)</b></span></label></div>
+        <div class="field full"><label for="gTown" data-help="Type any Massachusetts city or town (all 351 are built in). For a city or town defendant, you sue in the Superior Court of this county (G.L. c. 66, § 10A(c)).">📍 Find a county (type a city or town)</label><input type="text" id="gTown" list="gTownList" autocomplete="off"><datalist id="gTownList"></datalist><div class="hint" id="gTownOut" aria-live="polite"></div></div>
       </div>
       <div class="timeline" id="gTimeline"></div>
       <div class="btnrow"><button type="button" class="btn" id="gIcs">📅 Add these dates to my calendar (.ics)</button><button type="button" class="btn" id="gTxt">📄 Download plan as text</button><button type="button" class="btn" onclick="window.print()">🖨️ Print</button></div>
@@ -42,6 +44,7 @@
 </div>
 </main>
 <script src="assets/js/data.js"></script>
+<script src="assets/js/munis.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/form.js"></script>
 <script src="assets/js/complaint.js"></script>

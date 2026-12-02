@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Court Day</title>
+<meta name="description" content="Everything for your day in a Massachusetts Superior Court public records case: what to wear and bring, when to arrive, courtroom etiquette, how to argue, object and make oral motions, dirty tricks and answers, settlement, winning, appeals, affirmations, rehearsal packs and printables.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A4%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<main>
+<div class="layout">
+<nav class="stepnav" id="cnav" aria-label="Court Day contents">
+  <div class="navtitle">Before</div>
+  <a href="#glance"><span class="n">📌</span>Your case at a glance</a>
+  <a href="#hearing"><span class="n">📄</span>Will there be a hearing?</a>
+  <a href="#countdown"><span class="n">⏳</span>Countdown timeline</a>
+  <a href="#wear"><span class="n">👔</span>What to wear</a>
+  <a href="#kit"><span class="n">🎒</span>What to bring (the kit)</a>
+  <a href="#arrive"><span class="n">🚪</span>Getting there &amp; waiting</a>
+  <a href="#record"><span class="n">🚫</span>Never, ever, EVER record</a>
+  <div class="navtitle">In the courtroom</div>
+  <a href="#room"><span class="n">🏛️</span>How a courtroom works</a>
+  <a href="#etiquette"><span class="n">🙇</span>"Your Honor" &amp; etiquette</a>
+  <a href="#never"><span class="n">🤐</span>What never to say</a>
+  <a href="#confused"><span class="n">🧩</span>If you don't understand</a>
+  <a href="#argue"><span class="n">🗣️</span>Arguing your case</a>
+  <a href="#witnesses"><span class="n">🧑‍⚖️</span>Witnesses &amp; evidence</a>
+  <a href="#objections"><span class="n">✋</span>Objections</a>
+  <a href="#oral-motions"><span class="n">🎙️</span>Oral motions (in court)</a>
+  <a href="#written-motions"><span class="n">📝</span>Written motions (pre-trial)</a>
+  <a href="#recess"><span class="n">⏸️</span>Recess, adjournment, continuance</a>
+  <div class="navtitle">The fight</div>
+  <a href="#respond"><span class="n">🛡️</span>When they respond</a>
+  <a href="#tricks"><span class="n">🃏</span>Dirty tricks &amp; answers</a>
+  <a href="#settle"><span class="n">🤝</span>Settlement</a>
+  <div class="navtitle">After</div>
+  <a href="#after"><span class="n">📬</span>After the hearing</a>
+  <a href="#win"><span class="n">🏆</span>If you win</a>
+  <a href="#lose"><span class="n">🔁</span>If you lose: appeals</a>
+  <a href="#minor" data-if="minor"><span class="n">🧒</span>Minor plaintiff</a>
+  <div class="navtitle">You</div>
+  <a href="#mind"><span class="n">💛</span>Affirmations</a>
+  <a href="#rehearse"><span class="n">🎭</span>Rehearsal &amp; role-play PDFs</a>
+  <a href="#printables"><span class="n">🖨️</span>Printables</a>
+  <a href="#phrases"><span class="n">📖</span>Phrases you'll hear</a>
+  <a href="#cfaq"><span class="n">❓</span>Court Day FAQ</a>
+  <a href="#sources"><span class="n">🔗</span>Official resources</a>
+</nav>
+<div class="content prose-wide">
+
+<section class="card" id="glance">
+  <h2 style="margin-top:0">📌 Your case at a glance</h2>
+  <div id="glanceBox"></div>
+  <div class="grid three" style="margin-top:12px">
+    <div class="field"><label for="hDate" data-help="From the court's notice of hearing (or the date the session clerk gave you). Every countdown on this page uses it.">Hearing date</label><input type="date" id="hDate"></div>
+    <div class="field"><label for="hTime" data-help="The start time on the notice. Many sessions call several cases at the same start time, so you may wait.">Hearing time</label><input type="time" id="hTime"></div>
+    <div class="field"><label for="hTravel" data-help="Door-to-door minutes, including parking or transit. Be honest; add traffic.">Travel time (minutes)</label><input type="number" id="hTravel" min="0" step="5"></div>
+    <div class="field"><label for="hSession" data-help="The session or courtroom on the notice, for example 'Civil Session A, Courtroom 10'.">Session / courtroom</label><input type="text" id="hSession"></div>
+    <div class="field"><label for="hJudge" data-help="If you know it. Look up nothing about the judge online in the courthouse; just know the name so you can hear it called.">Judge (if known)</label><input type="text" id="hJudge"></div>
+    <div class="field"><label for="hWhat" data-help="What is being heard, for example 'Defendant's Motion to Dismiss' or 'Plaintiff's Motion for Summary Judgment'. This shapes your talking points and the rehearsal packs.">What is being heard</label><select id="hWhat"><option value="dismiss">Their motion to dismiss</option><option value="sj">A summary judgment motion</option><option value="expedite">My motion to expedite / for an index</option><option value="conference">A scheduling or status conference</option><option value="trial">A trial or evidentiary hearing</option><option value="other">Something else</option></select></div>
+    <div class="field full"><label class="check" for="hLate"><input type="checkbox" id="hLate"><span><b class="check-label">I tend to run late</b><small>Then pretend the hearing is 1½ hours earlier than it is. The countdown does this for you.</small></span></label></div>
+  </div>
+  <div id="leaveBox" class="calc-out"></div>
+</section>
+
+<section class="card" id="hearing">
+  <h2 style="margin-top:0">📄 Will there even be a hearing? (Decisions "on the papers")</h2>
+  <p>Often, yes, but not always. Here is exactly how it works under the Superior Court rules:</p>
+  <ul>
+    <li><b>You must ask for a hearing.</b> Under Superior Court Rule 9A(c)(2), a party who wants a hearing requests it in the motion or opposition. If no one asks, the judge may decide the motion "on the papers," meaning on the written filings alone, without anyone coming to court. Every motion and opposition this toolkit builds includes a "Request for Hearing" unless you turn it off.</li>
+    <li><b>Some motions get a hearing when asked.</b> Rule 9A(c)(3) makes hearings presumptive (the normal practice) on motions to dismiss (Mass. R. Civ. P. 12), for summary judgment (Rule 56) and for injunctions (Rule 65), when a party requests one.</li>
+    <li><b>Summary judgment can end the whole case without a trial.</b> If the facts that matter are not genuinely disputed, the judge decides the case as a matter of law (Mass. R. Civ. P. 56(c)). Most public records cases turn on documents (your request, their response, the dates), so they are usually decided on summary judgment or a motion, not at a trial with witnesses. Superior Court Rule 9C(b) even asks the parties, when conferring about summary judgment, to discuss whether a motion should be decided without a hearing under Rule 9A(b)(5)(vi).</li>
+    <li><b>The statute pushes for speed.</b> G.L. c. 66, § 10A(d)(1)(iii): "the superior court shall, when feasible, expedite the proceeding." The court may also inspect withheld records privately, "in camera" (§ 10A(d)(1)(ii)).</li>
+    <li><b>Conferences.</b> The court may call you in for a scheduling or status conference (a short, practical meeting about deadlines). Treat it like a hearing: same clothes, same kit, same courtesy.</li>
+  </ul>
+  <div class="good"><p><b>Bottom line:</b> plan for a hearing, hope for a fast decision, and write every paper as if the judge will decide only from what you wrote. Because they might. 💪</p></div>
+</section>
+
+<section class="card" id="countdown">
+  <h2 style="margin-top:0">⏳ Countdown timeline</h2>
+  <p class="hint">Personalized from your hearing date above. Add it to your calendar with the button.</p>
+  <div class="timeline" id="countBox"></div>
+  <div class="btnrow"><button type="button" class="btn" id="cIcs">📅 Add the countdown to my calendar (.ics)</button></div>
+</section>
+
+<section class="card" id="wear">
+  <h2 style="margin-top:0">👔 What to wear</h2>
+  <p>The official advice is simple: neat, clean, not distracting. Judges notice respect. You are showing the court you take this seriously, and you do. 😎</p>
+  <div class="grid">
+    <div class="info"><p><b>If you are a man:</b> wear a nice button-up shirt and ideally a jacket if you have one; the nicest shoes you have, and formal pants. A tie is a plus, not a requirement. Tuck the shirt in. Belt on.</p></div>
+    <div class="info"><p><b>If you are a woman:</b> a blouse or sweater with dress pants or a knee-length (or longer) skirt, or a simple dress; a blazer or cardigan if you have one; closed, comfortable shoes you can stand in. Keep jewelry quiet.</p></div>
+    <div class="info"><p><b>Nonbinary, or none of the above fits:</b> pick whichever of these "business" outfits feels like you. The rule is the same for everyone: clean, pressed, covered shoulders, nothing that says anything (no slogans).</p></div>
+    <div class="info"><p><b>Everyone:</b> no hats indoors (religious head coverings are always fine), no sunglasses, no gum, phone off. Layers, because courtrooms swing hot and cold. Wear it once at home first so nothing pinches, itches or squeaks.</p></div>
+  </div>
+  <p>Don't own any of this? It is fine. Wear your cleanest, most "job interview" clothes. Judges decide on the law, not the label. Thrift stores and organizations that lend interview clothing are great options.</p>
+</section>
+
+<section class="card" id="kit">
+  <h2 style="margin-top:0">🎒 What to bring: the Court Day Kit</h2>
+  <p class="hint">Check items off as you pack. Your checks are saved in this browser. There's a printable version in <a href="#printables">Printables</a>.</p>
+  <div id="kitBox" class="checks"></div>
+  <div class="notice"><p><b>Security note:</b> you will go through a metal detector. Leave anything sharp at home (scissors, pocket knives, metal nail files, multitools). Court officers can refuse items. Pack your kit as if a stranger will look through it, because one will.</p></div>
+</section>
+
+<section class="card" id="arrive">
+  <h2 style="margin-top:0">🚪 Getting there and waiting like a pro</h2>
+  <ol>
+    <li><b>Go to the bathroom before you leave home.</b> Seriously. Lines at courthouse restrooms can be long, and you will not want to leave the courtroom when your case might be called.</li>
+    <li><b>Arrive 1 hour early.</b> If you tend to be late, pretend the hearing is <b>1.5 hours earlier</b> than it is. The countdown above already does that math if you check "I tend to run late."</li>
+    <li><b>Security first.</b> Expect a line. Put metal, keys and your phone in the bin. Be friendly to the court officers: they run the building and they can help you.</li>
+    <li><b>Find your courtroom.</b> Check the posted daily list ("the list") near the clerk's office or courtroom doors for your case and session. Tell the court officer or session clerk you're here: "Good morning. I'm <b class="fill-me">the plaintiff</b>, the plaintiff in <b class="fill-case">my case</b><span class="fill-docket"></span>."</li>
+    <li><b>While you wait:</b>
+      <ul>
+        <li><b>Watch other cases quietly</b> if the courtroom is open. It is the best free lesson in how this judge runs things: how people address the bench, how long arguments run, what the judge asks.</li>
+        <li><b>Practice your lines in the bathroom</b> (quietly) or in a hallway corner. Read your two-minute opening once, slowly.</li>
+        <li><b>Look at the art and the galleries.</b> Many Massachusetts courthouses have historic portraits, murals and displays. If your case is in Suffolk, the John Adams Courthouse next door, home of the Supreme Judicial Court, is worth a look if it's open to visitors that day. Calm eyes, calm mind.</li>
+        <li><b>Talk to people.</b> Be kind to everyone: other litigants, the clerk, court officers. Say good morning. Do not talk about your case in hallways or elevators; the other side's lawyer may be standing right there.</li>
+        <li><b>Visit the café</b> or snack bar if there is one, but stay within quick reach of the courtroom, and never eat or drink in the courtroom itself.</li>
+      </ul></li>
+    <li><b>Five minutes before:</b> phone OFF (not vibrate), binder open to your first tab, water within reach (outside the courtroom unless allowed), shoulders down, breathe out slowly. You belong here.</li>
+  </ol>
+</section>
+
+<section class="card" id="record">
+  <h2 style="margin-top:0">🚫 Never, ever, EVER (!!!) record</h2>
+  <div class="bad"><p><b>Never, ever, EVER (!!!) record anything in a courtroom or a judge's chambers: no audio, no video, no photos, no live streaming.</b> Not with your phone, a watch, glasses, or anything else.</p></div>
+  <p>Superior Court Rule 17 says no person shall use or even have under their control, in a judge's chambers or in any courtroom or other place where a hearing is held, any device "for recording, registering or otherwise reproducing sounds or voices, unless prior authorization" is granted by the judge supervising that courtroom. All recordings must also comply with Supreme Judicial Court Rule 1:19 ("Electronic Access to the Courts"). Breaking this rule can lead to your device being taken, being removed from the courtroom, or contempt.</p>
+  <p><b>You don't need to record anyway.</b> Superior Court proceedings are recorded by the court itself (usually with the court's digital recording system; some sessions use a court reporter). If you need to know exactly what was said, ask the clerk's office how to get a copy of the court's recording or how to order a transcript from an approved transcriber. Your job in the courtroom is to listen and take notes on paper.</p>
+</section>
+
+<section class="card" id="room">
+  <h2 style="margin-top:0">🏛️ How a courtroom works</h2>
+  <div class="grid">
+    <div>
+      <h3>Who's who</h3>
+      <ul>
+        <li><b>The judge</b> (a "Justice of the Superior Court") sits at the raised bench. Decides everything.</li>
+        <li><b>The session clerk</b> sits just below the judge: calls the cases, handles papers and exhibits, keeps the docket. Your best friend for logistics.</li>
+        <li><b>The court officer</b> keeps order and security, and tells you where to sit and when to stand.</li>
+        <li><b>The recording:</b> a court reporter or the court's digital recorder captures every word, which is why you must speak clearly and one at a time.</li>
+        <li><b>Opposing counsel:</b> the lawyer for the government body (town counsel, a city solicitor, or an Assistant Attorney General for a state agency).</li>
+        <li><b>The gallery:</b> public seating behind the "bar" (the railing). You sit there until your case is called.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Where people sit and stand</h3>
+      <div id="roomSvg" aria-label="Diagram of a courtroom layout"></div>
+      <p class="hint">Layouts vary. When your case is called, the court officer will point you to a counsel table. The plaintiff traditionally sits at the table nearer the jury box, but follow the officer's direction.</p>
+    </div>
+  </div>
+  <h3>The flow of a motion hearing</h3>
+  <ol>
+    <li>"All rise." Stand when the judge enters; sit when told.</li>
+    <li>The clerk calls your case: "Calling <b class="fill-case">your case</b>, civil action number <span class="fill-dk">…</span>.". Walk to the counsel table (or the podium, if there is one).</li>
+    <li>Introduce yourself, standing: "Good morning, Your Honor. <b class="fill-me">My name</b>, the plaintiff. I'm representing myself." Opposing counsel will introduce themselves too.</li>
+    <li>The moving party (whoever filed the motion) usually speaks first, then the other side, then sometimes a short reply. The judge will interrupt with questions. That's good: questions show you what the judge is worried about.</li>
+    <li>The judge rules from the bench, or (very common) takes it "under advisement" and issues a written decision later.</li>
+    <li>"Thank you, Your Honor." Gather your things, leave quietly. Do not argue in the hallway.</li>
+  </ol>
+  <p><b>Standing and sitting:</b> stand whenever you speak to the judge, and whenever the judge enters or leaves. Sit while the other side argues. If you have a disability that makes standing hard, you can say so: "Your Honor, may I remain seated? I have a medical condition." That is always fine.</p>
+</section>
+
+<section class="card" id="etiquette">
+  <h2 style="margin-top:0">🙇 "Your Honor" and courtroom etiquette</h2>
+  <ul>
+    <li><b>Call the judge only "Your Honor."</b> Never "Judge," "sir," "ma'am," "dude," or their name. "Your Honor" every time.</li>
+    <li><b>Be more than courteous, but not sycophantic.</b> Respectful, calm, direct. Don't flatter ("What a brilliant question, Your Honor!"), don't grovel, don't over-thank. A simple "Thank you, Your Honor" after a ruling, win or lose, is perfect.</li>
+    <li><b>Talk to the judge, not the other lawyer.</b> Even when answering their point: "Your Honor, counsel says the search was complete, but Exhibit D shows…"</li>
+    <li><b>One person speaks at a time.</b> Never interrupt the judge. If the other side interrupts you, stop, look at the judge, and wait. The judge will handle it.</li>
+    <li><b>Wait to be recognized.</b> If you need to say something while someone else has the floor, stand and say quietly, "Your Honor, may I be heard briefly?"</li>
+    <li><b>Refer to people formally:</b> "counsel" or "Attorney Lee" for the lawyer; "the Town" or "the Department" for the defendant; yourself as "I" or "the plaintiff."</li>
+    <li><b>Control your face.</b> No eye-rolling, sighing, head-shaking, or laughing when the other side speaks. Write it down instead and answer it when it's your turn.</li>
+    <li><b>Phone off, no food or gum, no hats.</b> Water only if the court allows it.</li>
+    <li><b>Hand papers up the right way:</b> "Your Honor, may I hand up a copy?" Give one copy to the clerk for the judge and one to opposing counsel at the same time.</li>
+  </ul>
+</section>
+
+<section class="card" id="never">
+  <h2 style="margin-top:0">🤐 What NEVER to say (and what to say instead)</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Never say</th><th>Why</th><th>Say instead</th></tr></thead>
+    <tbody>
+      <tr><td>"Judge," "sir," "ma'am," or the judge's name</td><td>Disrespectful by courtroom custom</td><td>"Your Honor"</td></tr>
+      <tr><td>"That's a lie!" / "They're lying!"</td><td>Accusing anyone of lying out loud backfires</td><td>"Your Honor, the record shows otherwise: Exhibit C, dated March 4."</td></tr>
+      <tr><td>"With all due respect…" before disagreeing</td><td>Signals the opposite of respect</td><td>"Your Honor, I respectfully disagree, because…"</td></tr>
+      <tr><td>"I know my rights!" / "This is unconstitutional!" (as a slogan)</td><td>Emotion, not argument</td><td>"Under G.L. c. 66, § 10A(d)(1)(iv), the burden is on the Town."</td></tr>
+      <tr><td>"Everyone knows the town hides things."</td><td>Unsupported, irrelevant</td><td>Stick to your request, their response and the dates.</td></tr>
+      <tr><td>"I didn't have time to read their brief."</td><td>Admits you're unprepared</td><td>"Your Honor, I'd ask for a short continuance to respond to the new filing."</td></tr>
+      <tr><td>Anything about the judge's ruling being "wrong" or "biased"</td><td>Never helps; may hurt</td><td>"I understand, Your Honor. I'd like to preserve my objection for the record."</td></tr>
+      <tr><td>"I'll take this to the media / I'll sue you personally."</td><td>Sounds like a threat</td><td>Say nothing. Win in court.</td></tr>
+      <tr><td>Guessing: "I think maybe they got it around… March?"</td><td>Guesses become "facts" against you</td><td>"I don't want to guess, Your Honor. May I check my binder?"</td></tr>
+      <tr><td>Swearing, jokes, sarcasm</td><td>Courtrooms are not the place</td><td>Plain, calm sentences.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card" id="confused">
+  <h2 style="margin-top:0">🧩 If you don't understand something (or it's too fast)</h2>
+  <p>This happens to <b>everyone</b>, including lawyers. Judges would much rather you ask than nod along. Asking is a strength. Here are the exact words:</p>
+  <ul>
+    <li>"Your Honor, I'm sorry, I didn't follow that. Could you please repeat it?"</li>
+    <li>"Your Honor, could you please say that a little more slowly? I want to make sure I understand."</li>
+    <li>"I'm not familiar with that term, Your Honor. Could you explain what that term means?"</li>
+    <li>"May I have a moment to write that down?"</li>
+    <li>"Your Honor, I want to make sure I answer the right question. Are you asking whether the town searched its email accounts?" (Repeat back what you think the question is.)</li>
+    <li>"I don't know the answer to that right now, Your Honor. May I submit it in writing within seven days?"</li>
+    <li>If counsel speaks too fast: "Your Honor, I couldn't follow counsel's last point. Could counsel please repeat it more slowly?"</li>
+  </ul>
+  <h3>Interpreters and accommodations (free)</h3>
+  <ul>
+    <li><b>Interpreters:</b> the Trial Court's <a href="https://mass.gov/orgs/trial-court-office-of-language-access" target="_blank" rel="noopener">Office of Language Access</a> provides court interpreters in civil cases, including Superior Court, on request. Ask before your court date (the clerk's office can help), or ask when you arrive. Not asking does not waive your right to one, and a hearing may be postponed until an interpreter is available. Deaf and hard-of-hearing requests also go to the Massachusetts Commission for the Deaf and Hard of Hearing (<a href="https://www.mass.gov/info-details/standards-and-procedures-of-the-office-of-language-access-section-800-requesting-interpreter-services" target="_blank" rel="noopener">how requests work</a>).</li>
+    <li><b>Disability accommodations:</b> the courts provide reasonable accommodations at no cost. Fill out the <a href="https://www.mass.gov/doc/massachusetts-trial-court-request-form-for-an-accommodation-under-the-americans-with-disabilities-act-tc0035/download" target="_blank" rel="noopener">Request for Accommodation form (TC0035)</a> and send it to the courthouse's ADA Assistance Coordinator at least 72 hours ahead (10 business days for CART or ASL). Do not attach medical records. Changes to the proceeding itself (more time, a different time of day, appearing by phone or video) are asked for by motion to the judge (<a href="https://www.mass.gov/info-details/frequently-asked-questions-about-ada-accessibility-at-the-courts" target="_blank" rel="noopener">ADA FAQ</a>).</li>
+    <li><b>Need a break?</b> "Your Honor, may I have a brief recess?" See <a href="#oral-motions">oral motions</a>.</li>
+  </ul>
+</section>
+
+<section class="card" id="argue">
+  <h2 style="margin-top:0">🗣️ Arguing your case (and fighting to WIN against opposing counsel)</h2>
+  <h3>The shape of a great argument</h3>
+  <ol>
+    <li><b>The ask, first:</b> "Your Honor, I'm asking the Court to [deny their motion / order the Town to produce the records within 30 days]."</li>
+    <li><b>The roadmap:</b> "Three reasons."</li>
+    <li><b>The facts, short:</b> the request, the date received, what they did and didn't do, with exhibit letters.</li>
+    <li><b>The law, short:</b> the burden is on them (§ 10A(d)(1)(iv)); the deadlines (§ 10(a)–(b)); the specific-reasons requirement (§ 10(b)(iv)).</li>
+    <li><b>Their best point, answered:</b> name it before they do, and knock it down calmly.</li>
+    <li><b>The ask, again.</b> Then stop talking. Silence is powerful.</li>
+  </ol>
+  <h3>Your personalized talking points</h3>
+  <div id="talkBox"></div>
+  <h3>Answering the judge's questions</h3>
+  <ul>
+    <li><b>Answer the question asked, first,</b> then explain. "Yes, Your Honor, because…" or "No, Your Honor. The reason is…"</li>
+    <li><b>Concede what's true.</b> Credibility is your superpower. "That's correct, Your Honor, they did produce 40 pages in October. But the 2025 reports are still missing."</li>
+    <li><b>When you're interrupted by a question, stop instantly</b> and answer it. Then return to your outline.</li>
+    <li><b>Point to the page.</b> "That's in Exhibit B, page 2." Judges love a pin cite.</li>
+  </ul>
+  <h3>Beating opposing counsel</h3>
+  <ul>
+    <li><b>They have the burden.</b> Say it early and often: every record is presumed public; the government must prove each withholding by a preponderance of the evidence (§ 10A(d)(1)(iv)).</li>
+    <li><b>Demand specifics.</b> If they say "Exemption (f) applies," ask the judge: "Which record? Which sentence? What specific harm?" A citation is not an explanation (§ 10(b)(iv)).</li>
+    <li><b>Hold them to the record.</b> If counsel states a fact that isn't in an affidavit, point it out: facts must be verified by affidavit or already in the record (Superior Court Rule 9A(a)(4)).</li>
+    <li><b>Mootness is not a get-out-of-jail card.</b> Producing records after you sued triggers the presumption in favor of fees and costs (§ 10A(d)(2)), and anything still missing keeps the case alive.</li>
+    <li><b>Stay boring and right.</b> Lawyers try to rattle you. Calm wins. Breathe, look at your notes, answer the judge.</li>
+  </ul>
+</section>
+
+<section class="card" id="witnesses">
+  <h2 style="margin-top:0">🧑‍⚖️ Witnesses and evidence</h2>
+  <ul>
+    <li><b>Motion hearings usually have no witnesses.</b> The judge decides from the papers and affidavits; the hearing is argument. Don't bring witnesses to a motion hearing unless the court told you to.</li>
+    <li><b>Affidavits are your witnesses on paper.</b> They must be on personal knowledge and set out facts that would be admissible in evidence (Mass. R. Civ. P. 56(e)). Sign "under the pains and penalties of perjury."</li>
+    <li><b>At an evidentiary hearing or trial:</b>
+      <ul>
+        <li><b>Direct examination</b> (your witness): ask open questions ("What happened next?"). No leading.</li>
+        <li><b>Cross-examination</b> (their witness, often the records access officer): short, yes-or-no, one fact per question. "You received the request on September 1?" "You did not respond within ten business days?" Don't ask "why."</li>
+        <li><b>Exhibits:</b> show it to opposing counsel, ask to have it marked, have the witness identify it ("What is this?"), then offer it: "Your Honor, I offer Exhibit A."</li>
+        <li><b>Witnesses who won't come:</b> a subpoena compels attendance; ask the clerk how to get one issued.</li>
+        <li>Opening statements are limited to 15 minutes unless the court extends the time (Superior Court Rule 7).</li>
+      </ul></li>
+    <li><b>Never coach or pressure a witness</b>, and never contact a represented government employee about the case behind their lawyer's back.</li>
+  </ul>
+</section>
+
+<section class="card" id="objections">
+  <h2 style="margin-top:0">✋ How to object (and what to do when they object)</h2>
+  <p><b>The rule:</b> Superior Court Rule 8 (with Mass. R. Civ. P. 46) lets you state "the precise grounds" of an objection to evidence, "but he shall not argue or further discuss such grounds unless the court then calls upon him for such argument or discussion." So:</p>
+  <ol>
+    <li>Stand.</li>
+    <li>Say "<b>Objection, Your Honor.</b>"</li>
+    <li>Add the ground in a word or two: "<b>Hearsay.</b>" Then stop.</li>
+    <li>Wait for "Sustained" (you win: the question or evidence is out) or "Overruled" (it comes in). If the judge asks "Grounds?" or "Why?", explain in one or two sentences.</li>
+    <li>If overruled, sit down calmly. Your objection is preserved for appeal.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Ground</th><th>What it means in plain English</th><th>Say</th></tr></thead>
+    <tbody>
+      <tr><td>Hearsay</td><td>Someone repeating what another person said outside court, to prove it's true</td><td>"Objection. Hearsay."</td></tr>
+      <tr><td>Relevance</td><td>Has nothing to do with whether the records must be released</td><td>"Objection. Relevance."</td></tr>
+      <tr><td>Facts not in evidence / not in the record</td><td>A lawyer states facts no affidavit or exhibit supports</td><td>"Objection, Your Honor. There's nothing in the record supporting that. Rule 9A(a)(4)."</td></tr>
+      <tr><td>Leading</td><td>On direct exam, the question suggests the answer</td><td>"Objection. Leading."</td></tr>
+      <tr><td>Speculation</td><td>The witness is guessing</td><td>"Objection. Calls for speculation."</td></tr>
+      <tr><td>Lack of foundation / personal knowledge</td><td>The witness doesn't actually know</td><td>"Objection. Foundation."</td></tr>
+      <tr><td>Asked and answered</td><td>Same question again to badger</td><td>"Objection. Asked and answered."</td></tr>
+      <tr><td>Argumentative</td><td>Arguing with the witness instead of asking</td><td>"Objection. Argumentative."</td></tr>
+      <tr><td>Compound</td><td>Two questions in one</td><td>"Objection. Compound question."</td></tr>
+      <tr><td>Not produced / surprise document</td><td>A paper you were never served</td><td>"Objection, Your Honor. This was never served on me. I ask that it be excluded, or for time to respond."</td></tr>
+      <tr><td>Misstates the record</td><td>Counsel describes an exhibit or the law wrongly</td><td>"Your Honor, may I be heard briefly? That misstates Exhibit C."</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>When they object to you:</b> stop talking. Let the judge rule. If sustained, rephrase the question or move on. If the judge asks for your response, give one sentence: "Your Honor, it's not hearsay; it's the Town's own statement, offered against the Town."</p>
+  <p class="hint">At a motion hearing (argument, not testimony), formal objections are rare. Use "May I be heard briefly?" to correct a misstatement when it's your turn.</p>
+</section>
+
+<section class="card" id="oral-motions">
+  <h2 style="margin-top:0">🎙️ Oral motions: things you can ask for out loud, in court</h2>
+  <p>Some requests are made in the moment, standing, to the judge. Keep them short and polite. The judge has discretion to say yes or no.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>You need…</th><th>Say exactly</th><th>How it works</th></tr></thead>
+    <tbody>
+      <tr id="om-recess"><td>A short break (bathroom, medication, to collect yourself)</td><td>"Your Honor, may I request a brief recess?"</td><td>A <b>recess</b> is a short pause; the case resumes the same day.</td></tr>
+      <tr id="om-moment"><td>A few seconds to find a page</td><td>"May I have a moment, Your Honor?"</td><td>Almost always allowed. Breathe.</td></tr>
+      <tr id="om-continue"><td>More time to respond to something new</td><td>"Your Honor, I was handed this filing today. I respectfully move for a short continuance so I can respond in writing."</td><td>A <b>continuance</b> moves the matter to a later date. Trial continuances require a written motion stating grounds, any opposition and prior continuances (Superior Court Rule 33), so ask in writing when you can (see <a href="motions.html#doc_continue">Motion to Continue</a>).</td></tr>
+      <tr id="om-supplement"><td>Permission to file something after the hearing</td><td>"Your Honor, may I have leave to file a short supplemental memorandum on that point within seven days?"</td><td>Replies and surreplies otherwise need leave of court (Rule 9A(a)(3), (a)(6)).</td></tr>
+      <tr id="om-approach"><td>To walk up to the bench or hand up a paper</td><td>"Your Honor, may I approach?" / "May I hand up a copy?"</td><td>Never approach without permission. Give opposing counsel a copy too.</td></tr>
+      <tr id="om-heard"><td>To respond to something said</td><td>"Your Honor, may I be heard briefly in response?"</td><td>Keep it to one or two points.</td></tr>
+      <tr id="om-strike"><td>To remove an improper statement or answer</td><td>"Your Honor, I move to strike that answer as non-responsive." / "…that statement; it isn't in the record."</td><td>If allowed, the statement is disregarded.</td></tr>
+      <tr id="om-incamera"><td>The judge to read the withheld records privately</td><td>"Your Honor, I'd ask the Court to review the withheld records in camera under section 10A(d)(1)(ii)."</td><td>The statute expressly allows it. Better still, file the <a href="motions.html#doc_incamera">written motion</a> beforehand.</td></tr>
+      <tr id="om-interpreter"><td>An interpreter</td><td>"Your Honor, I need an interpreter to understand these proceedings fully."</td><td>The hearing may be continued until one is available.</td></tr>
+      <tr id="om-slow"><td>Slower speech or a repeat</td><td>"Your Honor, could that be repeated more slowly?"</td><td>Always acceptable.</td></tr>
+      <tr id="om-preserve"><td>To protect your rights after a ruling against you</td><td>"Your Honor, I respectfully note my objection for the record."</td><td>Preserves the issue for appeal. Then move on.</td></tr>
+      <tr id="om-default"><td>The other side doesn't show up</td><td>"Your Honor, counsel for the defendant is not present. I ask that the Court proceed, or rule on the papers."</td><td>The judge decides what to do; stay calm and polite.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card" id="written-motions">
+  <h2 style="margin-top:0">📝 Written motions (pre-trial): your arsenal</h2>
+  <p>These are built, personalized and ready to sign on the <a href="motions.html">⚖️ Motions &amp; Filings</a> page. Each follows Rule 9A (format and timing), Rule 9C (conference certificate) and Rule 9B (certificate of service). Jump straight to one:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Motion</th><th>What it does</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td><a href="motions.html#doc_expedite">Motion to Expedite</a></td><td>Asks for a fast schedule and early production</td><td>G.L. c. 66, § 10A(d)(1)(iii)</td></tr>
+      <tr><td><a href="motions.html#doc_incamera">Withholding Index &amp; In Camera Review</a></td><td>Forces a record-by-record explanation; the judge reads the records</td><td>§§ 10(b)(iv), 10A(d)(1)(ii), (iv)</td></tr>
+      <tr><td><a href="motions.html#doc_sj">Summary Judgment package</a></td><td>Wins the case on the papers: motion, memorandum, Statement of Undisputed Material Facts, affidavit, appendix index, notice of filing</td><td>Mass. R. Civ. P. 56; Rule 9A(b)(5)</td></tr>
+      <tr><td><a href="motions.html#doc_opposition">Opposition to their motion</a></td><td>Answers a motion to dismiss, a mootness motion, or summary judgment</td><td>Rule 9A(a)(2)</td></tr>
+      <tr><td><a href="motions.html#doc_noopp">Affidavit of No Opposition</a></td><td>Files your motion when they never opposed</td><td>Rule 9A(b)(2)(ii)</td></tr>
+      <tr><td><a href="motions.html#doc_impound">Motion to Impound</a></td><td>Keeps specific sensitive material from public view (court keeps access)</td><td>Trial Court Rule VIII</td></tr>
+      <tr><td><a href="motions.html#doc_default">Request for Default</a></td><td>When they never answered</td><td>Mass. R. Civ. P. 55</td></tr>
+      <tr><td><a href="motions.html#doc_continue">Motion to Continue</a></td><td>Moves a date</td><td>Superior Court Rules 4, 33</td></tr>
+      <tr><td><a href="motions.html#doc_amend">Leave to Amend</a></td><td>Updates your complaint with new facts</td><td>Mass. R. Civ. P. 15(a)</td></tr>
+      <tr><td><a href="motions.html#doc_costs">Costs (and fees)</a></td><td>Gets your money back after you win</td><td>§ 10A(d)(2)–(3); Rule 54(d)</td></tr>
+      <tr><td><a href="motions.html#doc_reconsider">Reconsideration</a></td><td>Asks the judge to fix a demonstrable error</td><td>Superior Court Rule 9D</td></tr>
+      <tr><td><a href="motions.html#doc_appeal">Notice of Appeal</a></td><td>Starts an appeal</td><td>Mass. R. App. P. 3, 4</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card" id="recess">
+  <h2 style="margin-top:0">⏸️ Recess vs. adjournment vs. continuance</h2>
+  <div class="grid three">
+    <div class="info"><p><b>Recess</b> = a short break inside the same day ("We'll take ten minutes"). Ask out loud: "May I request a brief recess?" Everyone stays nearby; the case resumes.</p></div>
+    <div class="info"><p><b>Adjournment</b> = the court stops for the day (or until a set later time). The judge announces it. Note the date and time you must come back, and ask the clerk if unsure.</p></div>
+    <div class="info"><p><b>Continuance</b> = the matter is moved to a different date. Ask in writing when you can, with the other side's position, your reason and any prior continuances (Superior Court Rule 33; Rule 4 adds an affidavit requirement when the reason is a missing witness or document). The judge may attach conditions, including paying the other side's costs when it is postponed over objection (Superior Court Rule 21).</p></div>
+  </div>
+</section>
+
+<section class="card" id="respond">
+  <h2 style="margin-top:0">🛡️ When they respond: what each move means and your counter</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>They…</th><th>What it means</th><th>Your move</th></tr></thead>
+    <tbody>
+      <tr><td>File an <b>Answer</b> (within 20 days of service, Rule 12(a))</td><td>They admit or deny each paragraph. Normal.</td><td>Read every "admitted." Those facts are now established; quote them in your summary judgment motion.</td></tr>
+      <tr><td>Serve a <b>Motion to Dismiss</b> (Rule 12(b))</td><td>"Even if everything you say is true, you lose." They must also file a Notice of Motion to Dismiss (Superior Court Rule 9E).</td><td>Serve an <a href="motions.html#doc_opposition">Opposition</a> within 10 days (+3 if mailed or emailed). Request a hearing.</td></tr>
+      <tr><td>Say it's <b>moot</b> because they produced records</td><td>"Nothing left to decide."</td><td>Anything still missing keeps the case alive, and production after suit triggers the fee-and-cost presumption (§ 10A(d)(2)).</td></tr>
+      <tr><td>Move for <b>summary judgment</b></td><td>They say the facts are undisputed and they win.</td><td>You have 21 days (+3). Respond to each numbered fact in their statement, citing evidence; add your own facts; file an affidavit. Facts you don't properly dispute are deemed admitted (Rule 9A(b)(5)(iii)(A)).</td></tr>
+      <tr><td>Serve <b>discovery</b> (questions, document requests)</td><td>They want information from you.</td><td>Answer honestly and on time (usually 30 days). Object only with a reason. You can serve discovery too (for example, about their search).</td></tr>
+      <tr><td>Offer to <b>settle</b></td><td>They want it over.</td><td>See <a href="#settle">Settlement</a>. Get records first, paper second, dismissal last.</td></tr>
+      <tr><td>Do <b>nothing</b></td><td>They missed their deadline.</td><td><a href="motions.html#doc_default">Request a default</a>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card" id="tricks">
+  <h2 style="margin-top:0">🃏 Dirty tricks, and how to beat every one</h2>
+  <p>Most government lawyers are professional. Some aren't. Here is the playbook so nothing surprises you.</p>
+  <h3>Dirty (but common)</h3>
+  <div class="tablewrap"><table><thead><tr><th>Trick</th><th>Your answer</th></tr></thead><tbody>
+    <tr><td>Document dump: thousands of pages the night before, unsorted</td><td>Tell the judge exactly when it arrived and ask for time: "I received 3,000 pages at 9 p.m. last night. I ask for a short continuance to review them." Ask that they identify which pages answer which request.</td></tr>
+    <tr><td>New arguments raised for the first time at the hearing</td><td>"Your Honor, that argument isn't in their papers. I'd ask that it not be considered, or for leave to respond in writing."</td></tr>
+    <tr><td>Stating "facts" with no affidavit ("My client searched everything")</td><td>"There's no affidavit saying that, Your Honor. Rule 9A(a)(4)."</td></tr>
+    <tr><td>Talking over you or interrupting</td><td>Stop. Look at the judge. Wait. Then: "May I finish my point, Your Honor?"</td></tr>
+    <tr><td>Condescension ("Plaintiff, who is not a lawyer, misunderstands…")</td><td>Ignore the tone; answer the substance. Calm beats snark every time.</td></tr>
+    <tr><td>"Exhaustion": claiming you had to appeal to the Supervisor first</td><td>Section 10A(c) allows suit "whether or not the requestor has appealed" to the Supervisor.</td></tr>
+    <tr><td>Blanket exemption claims ("all of it is exempt under (f)")</td><td>Ask for a record-by-record index and in camera review. Segregable portions must be released.</td></tr>
+    <tr><td>Running out the clock with extension requests</td><td>Oppose in writing; cite § 10A(d)(1)(iii) (expedite). Ask for a firm schedule.</td></tr>
+    <tr><td>Pressure to dismiss "as a courtesy" before records arrive</td><td>Never dismiss before you have what you were promised, in writing, with the court able to enforce it.</td></tr>
+    <tr><td>Calling you a harasser or a "gadfly"</td><td>Irrelevant. The harassment exception to fees requires them to prove the request was "designed or intended to harass or intimidate" (§ 10A(d)(2)(iv)). Stick to the record.</td></tr>
+  </tbody></table></div>
+  <h3>Extremely dirty</h3>
+  <div class="tablewrap"><table><thead><tr><th>Trick</th><th>Your answer</th></tr></thead><tbody>
+    <tr><td>Threatening you with their attorney fees or "sanctions" to scare you off</td><td>The public records law gives fees to requesters, not to the government. Sanctions require real misconduct. Ask them to put any claim in writing, and tell the judge if the threats continue.</td></tr>
+    <tr><td>A settlement demanding confidentiality or a gag clause</td><td>A government body's settlement agreement is itself generally a public record. Refuse confidentiality and non-disparagement terms.</td></tr>
+    <tr><td>Contacting your employer, school, or family about the case</td><td>Document it (date, who, what). Raise it with the court. Talk to a lawyer about retaliation.</td></tr>
+    <tr><td>Misquoting an exhibit or a case to the judge</td><td>"Your Honor, may I be heard briefly? Exhibit C actually says…" Read it aloud. Lawyers owe the court candor (Mass. R. Prof. C. 3.3).</td></tr>
+  </tbody></table></div>
+  <h3>Potentially illegal (report it)</h3>
+  <div class="tablewrap"><table><thead><tr><th>Conduct</th><th>What to do</th></tr></thead><tbody>
+    <tr><td>Deleting, destroying or "losing" records after your request</td><td>Raise it with the court immediately and ask for a preservation order. Destroying public records outside the retention schedules is unlawful (G.L. c. 66, § 8), and a court can draw inferences from it.</td></tr>
+    <tr><td>Lying in an affidavit or to the court</td><td>Point to the contradicting evidence. False statements under oath are perjury (G.L. c. 268, § 1). Ask the court to take appropriate action.</td></tr>
+    <tr><td>Threatening or pressuring a witness</td><td>Witness intimidation is a crime (G.L. c. 268, § 13B). Tell the court and law enforcement.</td></tr>
+    <tr><td>Retaliation against a public employee who helped you</td><td>The Massachusetts whistleblower law (G.L. c. 149, § 185) protects many public employees. Tell them to talk to a lawyer.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="card" id="settle">
+  <h2 style="margin-top:0">🤝 Settlement: how to settle without getting played</h2>
+  <ul>
+    <li><b>Settling is a win if you get what you sued for.</b> Records in hand, costs paid, fee waived. The mass.gov <a href="https://www.mass.gov/info-details/representing-yourself-in-a-civil-case-x-settling-your-case" target="_blank" rel="noopener">self-help guide on settling</a> walks through the basics.</li>
+    <li><b>What to ask for:</b> (1) a production schedule with dates; (2) a sworn description of the search (who searched what, with which terms); (3) a record-by-record index for anything still withheld; (4) your costs (filing fee, service, copies) under § 10A(d)(2); (5) waiver of any records fee (§ 10A(d)(3)); (6) court enforcement.</li>
+    <li><b>Order of operations:</b> records first, then money, then dismissal. Or: an agreement for judgment / consent decree the court can enforce. Never dismiss with prejudice before they've done everything.</li>
+    <li><b>Get it in writing and signed.</b> A phone promise is not a settlement.</li>
+    <li><b>No secrecy.</b> Don't agree to confidentiality about a public body's own conduct.</li>
+    <li><b>The Stipulation of Dismissal</b> (Mass. R. Civ. P. 41(a)(1)(ii)) is on the <a href="motions.html#doc_stipdismiss">Motions page</a>. Ours says the Court keeps power to enforce the agreement.</li>
+  </ul>
+</section>
+
+<section class="card" id="after">
+  <h2 style="margin-top:0">📬 After the hearing</h2>
+  <ul>
+    <li><b>"Under advisement"</b> means the judge will decide later in writing. This is normal. It can take days to weeks.</li>
+    <li><b>Watch the docket</b> on <a href="https://www.masscourts.org" target="_blank" rel="noopener">MassCourts</a> and your mail and email. Log every entry in the <a href="guide.html#log">Case log</a>.</li>
+    <li><b>Judgment</b> must be set out on a separate document (Mass. R. Civ. P. 58). The date it's <b>entered on the docket</b> starts the post-judgment and appeal clocks.</li>
+    <li><b>Write down</b> what the judge said and asked while it's fresh. It helps whatever comes next.</li>
+  </ul>
+</section>
+
+<section class="card" id="win">
+  <h2 style="margin-top:0">🏆 If you win</h2>
+  <ol>
+    <li>Say "Thank you, Your Honor." Collect your things. Stay composed until you are outside.</li>
+    <li>Walk out the front doors, stand on the front steps, put your arms out and your hands up. 🙌</li>
+  </ol>
+  <div class="good" style="font-size:1.15em"><p><b>Remember: you took on the Man. And you WON. Let that sink in.</b> 🎉🎉🎉</p></div>
+  <h3>Then, the practical part</h3>
+  <ul>
+    <li><b>Get the order.</b> Read exactly what they must do, and by when. Put every deadline in your calendar.</li>
+    <li><b>Ask for your costs</b> (and fees if you have a lawyer) with the <a href="motions.html#doc_costs">Motion for Costs</a>. The statute presumes an award (§ 10A(d)(2)) and requires a fee waiver if costs are awarded (§ 10A(d)(3)).</li>
+    <li><b>Punitive damages</b> (§ 10A(d)(4)): if you've shown the body did not act in good faith, the court may assess $1,000 to $5,000, paid to the Public Records Assistance Fund.</li>
+    <li><b>If they don't comply,</b> file a motion to enforce the judgment, or for contempt. Courts take ignored orders seriously.</li>
+    <li><b>They may appeal</b> (30 days for a municipality; 60 days when the Commonwealth or a state agency or officer is a party, Mass. R. App. P. 4(a)(1)). If they do, you'll be the "appellee" and file a brief responding to theirs.</li>
+  </ul>
+</section>
+
+<section class="card" id="lose">
+  <h2 style="margin-top:0">🔁 If you lose: you have options, and time is everything</h2>
+  <p>Losing a round is not the end. Breathe. Then act on the clock. 💪</p>
+  <div class="calc-out" id="appealBox"></div>
+  <h3>1. Read the decision three times</h3>
+  <p>What exactly did you lose? A partial loss (some records ordered released, some not) is also a partial <b>win</b>. Is it a final judgment, or an order in the middle of the case? Most mid-case orders can't be appealed until the end.</p>
+  <h3>2. Fast options in the trial court</h3>
+  <ul>
+    <li><b>Motion for reconsideration (Superior Court Rule 9D):</b> only for newly discovered evidence, a change in the law, or a particular and demonstrable error. An error-based motion must be served within 21 days of entry of the ruling. One document, 10 pages maximum, no repeating old arguments. <a href="motions.html#doc_reconsider">Build it</a>.</li>
+    <li><b>Motion to alter or amend the judgment (Mass. R. Civ. P. 59(e))</b>: served no later than 10 days after entry of judgment. A timely Rule 59 motion pauses the appeal clock until it's decided (Mass. R. App. P. 4(a)(2)).</li>
+    <li><b>Relief from judgment (Rule 60(b))</b>: for mistake, newly discovered evidence, fraud, and similar grounds; reasons (1)–(3) within one year. It does not pause the judgment.</li>
+  </ul>
+  <h3>3. The appeal, step by step</h3>
+  <ol>
+    <li><b>Notice of appeal</b> (Mass. R. App. P. 3): a one-page paper filed with the <b>Superior Court clerk</b> (not the Appeals Court), served on every party. Deadline (Rule 4(a)(1)): <b>30 days</b> after entry of judgment, or <b>60 days</b> if the Commonwealth or a state officer or agency is a party. The trial court can extend by up to 30 more days only for "excusable neglect." <a href="motions.html#doc_appeal">Build it</a>.</li>
+    <li><b>Transcript</b> (Rule 9(c)(2)): within 14 days after filing the notice of appeal, deliver to the trial court clerk the transcript portions you need, a signed statement that you have ordered them, or a signed statement that you are not ordering one. Superior Court hearings are usually recorded electronically, and Rule 8(b)(1) governs transcripts of those recordings, so ask the clerk's office exactly which form to use. A motion-hearing transcript is often short and very helpful.</li>
+    <li><b>Assembly of the record:</b> the trial court clerk assembles the record and sends a notice of assembly.</li>
+    <li><b>Docketing</b> (Rule 10): within 14 days after the notice of assembly, pay the Appeals Court docket fee or file a motion to waive it (indigency). Missing this can get the appeal dismissed.</li>
+    <li><b>Your brief</b> (Rule 19): due 40 days after the appeal is docketed. The appellee then has 30 days; you may reply within 14 days after their brief (or 7 days before argument, whichever is earlier). The brief explains the error, the standard of review, and why the decision should be reversed.</li>
+    <li><b>The record appendix</b> (Rule 18): your job as appellant. It includes the docket entries, the judgment or order, the notice of appeal, and the parts of the record the court needs.</li>
+    <li><b>Oral argument</b> (often 15 minutes or less per side), or decision on the briefs. Then a written decision.</li>
+    <li><b>Further appellate review</b> (Rule 27.1): within 21 days after an Appeals Court decision, a party may ask the Supreme Judicial Court to take the case.</li>
+  </ol>
+  <h3>4. Other paths that still win you records</h3>
+  <ul>
+    <li><b>File a new, sharper request.</b> If you lost because a request was too broad or unclear (the "reasonably describes" problem in <i>Friedman</i>), narrow it and send it again. Nothing stops a new request.</li>
+    <li><b>Appeal to the Supervisor of Records</b> (950 CMR 32.08) on the new request: free, fast and written.</li>
+    <li><b>Ask the Appeals Court self-help resources and the Law Library for help</b>, and consider asking a lawyer or legal clinic to take the appeal. Public records appeals interest many advocacy groups.</li>
+  </ul>
+  <h3>5. Costs if you lose</h3>
+  <p>A losing party can be ordered to pay ordinary court costs (Mass. R. Civ. P. 54(d)), usually small (filing and service items), and costs against the Commonwealth are allowed only to the extent the law permits. There is no fee-shifting provision in the public records law that makes a requester pay the government's lawyers.</p>
+  <div class="good"><p>And please hear this: you stood up, you filed, you argued in a Massachusetts courtroom. That took courage most people never find. A loss on one ruling doesn't erase that. 💛</p></div>
+</section>
+
+<section class="card" id="minor" data-if="minor">
+  <h2 style="margin-top:0">🧒 For a minor plaintiff</h2>
+  <ul>
+    <li><b>The caption uses the minor's full legal name</b>, "by parent and next friend" under Mass. R. Civ. P. 17(b). No Massachusetts rule requires initials (federal courts are different). Initials or a pseudonym require a court order (<i>Singer v. Rosenkranz</i>, 2009).</li>
+    <li><b>Protect specific information by impoundment, not by hiding the case.</b> A judge may impound particular material (a date of birth, an exhibit with school records) for good cause under Trial Court Rule VIII. The court, the clerk and the parties keep full access. <a href="motions.html#doc_impound">Build the motion</a>.</li>
+    <li><b>Redact what the rules require:</b> SJC Rule 1:24 requires redacting Social Security numbers, financial account numbers, driver's license and state ID numbers (all but the last four digits) from public filings.</li>
+    <li><b>Who speaks in court:</b> the next friend (or the minor's lawyer) speaks for the minor. The judge may also appoint a guardian ad litem. Ask the judge before the minor addresses the court.</li>
+    <li><b>Should the minor attend?</b> Usually it's optional for motion hearings. The mass.gov handbook recommends against bringing children who aren't needed. If the minor comes, bring a quiet activity and a trusted adult to sit with them.</li>
+  </ul>
+</section>
+
+<section class="card" id="mind">
+  <h2 style="margin-top:0">💛 Affirmations (read these out loud, in the mirror, on the steps)</h2>
+  <div class="affirm" id="affirmBox"></div>
+</section>
+
+<section class="card" id="rehearse">
+  <h2 style="margin-top:0">🎭 Rehearsal: practice with friends (role-play packs)</h2>
+  <p><b>Practice with family or friends</b>, ideally people who are quick-witted, work in or near the legal industry, or have sued or been sued. One plays the <b>judge</b>, one plays <b>opposing counsel</b>, and one (or the same person) <b>organizes</b>. Do at least two full run-throughs.</p>
+  <ul>
+    <li>Everything below is <b>optional</b> and is <b>never</b> included in your court ZIP packages.</li>
+    <li>The packs are personalized with your case and are <b>meant to be tough</b>. They include deliberately improper moves, marked with a red flag for your friends, to see whether you catch them and object.</li>
+    <li><b>Do not read the packs yourself before handing them over.</b> The surprise is the training. Print or send them straight to your friends.</li>
+  </ul>
+  <div class="btnrow">
+    <button type="button" class="btn primary" data-reh="organizer">📋 Organizer pack (seating, roles, run of show, scoring)</button>
+    <button type="button" class="btn" data-reh="judge1">👩‍⚖️ Judge pack 1: running the hearing</button>
+    <button type="button" class="btn" data-reh="judge2">👨‍⚖️ Judge pack 2: curveballs, rulings &amp; answer key</button>
+    <button type="button" class="btn" data-reh="opp1">🧑‍💼 Opposing counsel pack 1: the argument</button>
+    <button type="button" class="btn" data-reh="opp2">🧑‍💼 Opposing counsel pack 2: cross-examination</button>
+    <button type="button" class="btn" data-reh="opp3">🧑‍💼 Opposing counsel pack 3: pressure &amp; tricks</button>
+    <button type="button" class="btn accent" id="rehZip">📦 All rehearsal packs (.zip)</button>
+  </div>
+  <div id="rehStatus" class="info hidden" role="status"></div>
+</section>
+
+<section class="card" id="printables">
+  <h2 style="margin-top:0">🖨️ Printables: skimmable, personalized, your style</h2>
+  <div class="toolbar">
+    <label for="pFont"><b>Font</b></label>
+    <select id="pFont"><option value="Georgia, 'Times New Roman', serif">Georgia (serif)</option><option value="Arial, Helvetica, sans-serif">Arial (sans)</option><option value="Verdana, Geneva, sans-serif">Verdana (wide, easy reading)</option><option value="'Trebuchet MS', sans-serif">Trebuchet</option><option value="'Comic Sans MS', 'Comic Neue', cursive">Comic Sans (dyslexia-friendly for some)</option><option value="'Courier New', monospace">Courier (typewriter)</option></select>
+    <label for="pSize"><b>Size</b></label>
+    <input type="range" id="pSize" min="10" max="24" step="1" value="13"><span id="pSizeOut">13 pt</span>
+    <label for="pLh"><b>Spacing</b></label>
+    <select id="pLh"><option value="1.3">Compact</option><option value="1.5" selected>Comfortable</option><option value="1.9">Airy</option></select>
+    <button type="button" class="btn small" id="pAll">🖨️ Print all</button>
+  </div>
+  <div id="printBox"></div>
+</section>
+
+<section class="card" id="phrases">
+  <h2 style="margin-top:0">📖 Phrases you'll hear (and what they mean)</h2>
+  <div class="tablewrap"><table><tbody id="phraseRows"></tbody></table></div>
+  <p class="hint">More in the Trial Court's <a href="https://www.mass.gov/info-details/glossary-of-court-terms" target="_blank" rel="noopener">Glossary of court terms</a>.</p>
+</section>
+
+<section class="card" id="cfaq">
+  <h2 style="margin-top:0">❓ Court Day FAQ</h2>
+  <details class="faq"><summary>Can I bring notes and read from them?</summary><p>Yes. Notes, outlines and your binder are expected. Look up often; talk to the judge, not the page.</p></details>
+  <details class="faq"><summary>Can I bring my laptop or tablet?</summary><p>Usually you can bring it through security, but paper is safer: no battery, no Wi-Fi, no recording risk (Superior Court Rule 17). If you bring one, keep it closed unless the judge allows its use, and make sure every recording feature is off.</p></details>
+  <details class="faq"><summary>What if my case isn't called for hours?</summary><p>Normal. Many cases share one start time. Stay in or near the courtroom, keep your phone off, and tell the court officer if you must step out.</p></details>
+  <details class="faq"><summary>What if the other side's lawyer wants to talk to me in the hallway?</summary><p>You may listen. You don't have to agree to anything on the spot. "Thanks. Please send me that in writing and I'll consider it." Don't discuss facts you haven't already put in writing.</p></details>
+  <details class="faq"><summary>What if I start crying or shaking?</summary><p>It happens to brave people. Pause, breathe out slowly, take a sip of water if allowed, and say "May I have a moment, Your Honor?" Judges see this every day and will give you that moment.</p></details>
+  <details class="faq"><summary>Can a friend come with me?</summary><p>Yes, courtrooms are generally open to the public. Your friend sits in the gallery and can't speak for you. (Only a lawyer can represent you, or a next friend for a minor.)</p></details>
+  <details class="faq"><summary>What if I'm running late or sick on the day?</summary><p>Call the session clerk right away (number below in the clerk directory). Explain, and ask what to do. Then file a <a href="motions.html#doc_continue">motion to continue</a> as soon as you can.</p></details>
+  <details class="faq"><summary>Can the judge give me legal advice?</summary><p>No. The judge must stay neutral and is not required to guide you. Court Service Centers and the Law Library help with information (not advice). This toolkit is your prep coach.</p></details>
+</section>
+
+<section class="card" id="sources">
+  <h2 style="margin-top:0">🔗 Official resources (mass.gov) and your clerk</h2>
+  <ul>
+    <li><a href="https://www.mass.gov/representing-yourself-in-a-civil-case" target="_blank" rel="noopener">Representing Yourself in a Civil Case</a> (the Trial Court's handbook), including <a href="https://www.mass.gov/info-details/representing-yourself-in-a-civil-case-v-getting-ready-for-your-day-in-court" target="_blank" rel="noopener">V. Getting Ready for Your Day in Court</a>, <a href="https://www.mass.gov/info-details/representing-yourself-in-a-civil-case-viii-going-to-trial-in-a-civil-case" target="_blank" rel="noopener">VIII. Going to Trial</a>, <a href="https://www.mass.gov/info-details/representing-yourself-in-a-civil-case-x-settling-your-case" target="_blank" rel="noopener">X. Settling Your Case</a> and <a href="https://www.mass.gov/info-details/representing-yourself-in-a-civil-case-i-access-and-fairness" target="_blank" rel="noopener">I. Access and Fairness</a></li>
+    <li><a href="https://www.mass.gov/info-details/glossary-of-court-terms" target="_blank" rel="noopener">Glossary of court terms</a> · <a href="https://www.mass.gov/topics/court-self-help" target="_blank" rel="noopener">Court self-help</a> · <a href="https://www.mass.gov/orgs/trial-court-law-libraries" target="_blank" rel="noopener">Trial Court Law Libraries</a></li>
+    <li><a href="https://www.mass.gov/law-library/massachusetts-superior-court-rules" target="_blank" rel="noopener">Superior Court Rules</a> · <a href="https://www.mass.gov/law-library/massachusetts-rules-of-civil-procedure" target="_blank" rel="noopener">Rules of Civil Procedure</a> · <a href="https://www.mass.gov/doc/massachusetts-rules-of-appellate-procedure/download" target="_blank" rel="noopener">Rules of Appellate Procedure</a></li>
+  </ul>
+  <h3>Superior Court civil clerks' offices (every county)</h3>
+  <div class="tablewrap"><table><thead><tr><th>County</th><th>Court &amp; address</th><th>Phone</th><th>Email</th></tr></thead><tbody id="clerkRows"></tbody></table></div>
+  <p class="hint">From the official mass.gov court location pages as of December 2026. Hours are generally 8:00 or 8:30 a.m. to 4:30 p.m., Monday to Friday. Call before you travel; <a href="https://www.mass.gov/orgs/superior-court/locations" target="_blank" rel="noopener">confirm on the official locations page</a>.</p>
+</section>
+
+</div>
+</div>
+</main>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/munis.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/form.js"></script>
+<script src="assets/js/complaint.js"></script>
+<script src="assets/js/outputs.js"></script>
+<script src="assets/js/evstore.js"></script>
+<script src="assets/js/rehearsal.js"></script>
+<script src="assets/js/court.js"></script>
+</body>
+</html>

@@ -38,13 +38,27 @@
   const today = iso(new Date());
   const form = window.PRForm.create({
     root: $('#form'), schema, storageKey: 'pr-builder-v1',
-    defaults: { repMode: 'self', asOfDate: today, relief: ['declare', 'produce', 'search', 'index', 'expedite', 'costs'], coverCode: 'AD1', requests: [{}] },
+    defaults: { minorCaptionMode: 'full', repMode: 'self', asOfDate: today, relief: ['declare', 'produce', 'search', 'index', 'expedite', 'costs'], coverCode: 'AD1', requests: [{}] },
     onChange: s => { if (ready) update(s); },
     onRender: () => { if (ready) renderEvidence(); }
   });
   let ready = false;
 
-  /* ---------- Evidence (kept in memory only) ---------- */
+  /* County autofill: when the defendant's name (or address) names a Massachusetts city or town, set the county. */
+  let autoCounty = null;
+  $('#form').addEventListener('change', e => {
+    const k = e.target.dataset && e.target.dataset.key; if (k !== 'defName' && k !== 'defAddress') return;
+    const st = form.state; const dt = D.DEFENDANT_TYPES.find(d => d.v === st.defType); if (dt && dt.venue === 'suffolk') return;
+    const hit = D.countyOf(st.defName) || (k === 'defAddress' ? D.countyOf(st.defAddress) : null); if (!hit) return;
+    if (st.defCounty && st.defCounty !== autoCounty) { if (st.defCounty !== hit.county) toast(`Heads up: ${hit.town} is in ${hit.county} County, but ${st.defCounty} is selected.`); return; }
+    if (st.defCounty === hit.county) return;
+    autoCounty = hit.county; st.defCounty = hit.county; form.save(); form.render(); update(st);
+    toast(`📍 ${hit.town} is in ${hit.county} County. County filled in for you.`);
+  });
+
+  /* ---------- Evidence (kept in this browser's IndexedDB and carried in the draft file) ---------- */
+  const EV = window.PREvidence;
+  const persistMeta = () => EV.saveMeta(evidence);
   const evidence = []; // { id, file, label, desc, category, date }
   let evSeq = 0;
   function labelFor(i) { let s = ''; i += 1; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
@@ -85,7 +99,7 @@
             <button type="button" class="btn small danger" data-del aria-label="Remove">✕</button>
           </div>
         </div>`).join('')}</div>
-      ${evidence.length ? '' : '<p class="hint">No exhibits added yet. Files stay on this device and are not saved in the draft file; re-add them if you reload the page.</p>'}`;
+      ${evidence.length ? `<p class="hint">💾 Saved on this device: these files, descriptions, categories and dates stay in this browser when you reload, and <b>Save draft file</b> carries them (with every caption and note) to another computer.</p>` : '<p class="hint">No exhibits added yet. Files you add stay on this device: they are kept in this browser between visits and included in your <b>Save draft file</b>.</p>'}`;
     initHelp(mount);
     const input = $('#fileInput'); $('#pick').addEventListener('click', e => { e.stopPropagation(); input.click(); });
     input.addEventListener('change', () => { addFiles(input.files); input.value = ''; });
@@ -96,13 +110,13 @@
     drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
     $$('#evList .evi').forEach(row => {
       const item = evidence.find(x => x.id === +row.dataset.id);
-      row.addEventListener('input', e => { const k = e.target.dataset.ev; if (k) { item[k] = e.target.value; if (k === 'category') renderEvidence(); update(); } });
-      row.addEventListener('change', e => { const k = e.target.dataset.ev; if (k === 'category') { item.category = e.target.value; renderEvidence(); } });
+      row.addEventListener('input', e => { const k = e.target.dataset.ev; if (k) { item[k] = e.target.value; persistMeta(); if (k === 'category') renderEvidence(); update(); } });
+      row.addEventListener('change', e => { const k = e.target.dataset.ev; if (k) { item[k] = e.target.value; persistMeta(); } if (k === 'category') renderEvidence(); });
       row.addEventListener('click', e => {
         const mv = e.target.closest('[data-mv]'); const del = e.target.closest('[data-del]');
         const i = evidence.indexOf(item);
-        if (mv) { const j = i + +mv.dataset.mv; if (j >= 0 && j < evidence.length) { evidence.splice(i, 1); evidence.splice(j, 0, item); relabel(); renderEvidence(); update(); } }
-        if (del) { evidence.splice(i, 1); relabel(); renderEvidence(); update(); }
+        if (mv) { const j = i + +mv.dataset.mv; if (j >= 0 && j < evidence.length) { evidence.splice(i, 1); evidence.splice(j, 0, item); relabel(); persistMeta(); renderEvidence(); update(); } }
+        if (del) { evidence.splice(i, 1); EV.delFile(item.id); relabel(); persistMeta(); renderEvidence(); update(); }
       });
     });
   }
@@ -115,9 +129,21 @@
     if (/response|reply|denial/.test(n)) return 'Custodian response';
     return 'Follow-up correspondence';
   }
-  function addFiles(list) {
-    Array.from(list || []).forEach(f => evidence.push({ id: ++evSeq, file: f, desc: f.name.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' '), category: guessCategory(f.name), date: '' }));
-    relabel(); renderEvidence(); update(); toast(`${list.length} file${list.length === 1 ? '' : 's'} added as exhibits`);
+  function addFiles(list, quiet) {
+    const added = Array.from(list || []).map(f => f instanceof File ? { file: f } : f).map(x => ({ id: ++evSeq, file: x.file, desc: x.desc != null ? x.desc : x.file.name.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' '), category: x.category || guessCategory(x.file.name), date: x.date || '' }));
+    added.forEach(e => { evidence.push(e); EV.putFile(e.id, e.file); });
+    relabel(); persistMeta(); renderEvidence(); update();
+    if (!quiet) toast(`${added.length} file${added.length === 1 ? '' : 's'} added as exhibits`);
+  }
+  async function restoreEvidence() {
+    const saved = await EV.loadAll(); if (!saved.length) return;
+    evSeq = Math.max(evSeq, ...saved.map(x => x.id || 0));
+    saved.forEach(x => evidence.push({ id: x.id, file: x.file, desc: x.desc, category: x.category, date: x.date }));
+    relabel(); renderEvidence(); update();
+  }
+  async function draftJSON() {
+    let ev = []; try { ev = await EV.toDraft(evidence); } catch (e) { ev = []; }
+    return JSON.stringify({ tool: 'ma-public-records-complaint-builder', version: 2, saved: new Date().toISOString(), state: form.state, evidence: ev }, null, 2);
   }
 
   /* ---------- Dynamic guidance boxes ---------- */
@@ -204,7 +230,7 @@
     const tracks = { AD1: 'A', AE1: 'A', D13: 'A', E03: 'X' };
     return {
       county: di.county, code, type: types[code], track: tracks[code], jury: false,
-      plaintiff: s.isMinor ? `${s.minorInitials}, a minor, by next friend ${s.nextFriendName}` : s.plaintiffName,
+      plaintiff: C.captionName(s),
       plaintiffAddress: s.plaintiffAddress,
       defendant: s.defDeptAsParty && s.defDept ? `${s.defName}; ${s.defName} ${s.defDept}` : s.defName,
       defendantAddress: s.defAddress,
@@ -250,7 +276,18 @@
           files.push({ path: '03_Exhibits/exhibit-index.csv', data: 'Exhibit,Description,Category,Document date,File\n' + evidence.map(e => [e.label, e.desc, e.category, e.date, e.file.name].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n') });
         }
         files.push({ path: '04_Filing_Service_Tracking/your-filing-service-and-tracking-plan.txt', data: P.toText(s) });
-        files.push({ path: '05_Draft/builder-draft.json', data: JSON.stringify({ tool: 'ma-public-records-complaint-builder', version: 1, saved: new Date().toISOString(), state: s }, null, 2) });
+        // Motions that belong with the complaint, built from these answers (Rule 9A format, pre-appearance Rule 9C certificate).
+        const M = window.PRMotions; const early = [];
+        if ((s.relief || []).includes('expedite')) early.push('expedite');
+        if (s.isMinor) early.push('nextfriend');
+        if (s.isMinor && (s.minorImpoundItems || []).length) early.push('impound');
+        if (M) for (const id of early) {
+          const MB = M.build(id, s, { confHeld: 'prefiling', hearing: 'yes', serviceMethod: 'hand' }, ex.map(x => ({ label: x.label, desc: x.desc })));
+          const base = '06_Motions_filed_with_complaint/' + slug(M.DOCS[id].title.split('(')[0]);
+          files.push({ path: base + '.pdf', data: await O.complaintPDF(MB, { title: M.DOCS[id].title }) });
+          files.push({ path: base + '-EDITABLE.doc', data: O.complaintDoc(MB, { title: M.DOCS[id].title }) });
+        }
+        files.push({ path: '05_Draft/builder-draft.json', data: await draftJSON() });
         files.push({ path: 'READ-ME-FIRST.txt', data: [
           'MASSACHUSETTS PUBLIC RECORDS COMPLAINT PACKAGE',
           'Last updated ' + D.LAST_UPDATED + ' (toolkit version).', '',
@@ -260,7 +297,9 @@
           '02_Civil_Action_Cover_Sheet: the official Superior Court cover sheet (SC0001), prefilled. Sign and date it.',
           '03_Exhibits: one combined, labeled, page-stamped exhibit PDF; the original files; and an index.',
           '04_Filing_Service_Tracking: where and how to file, how to serve, and how to track the case.',
-          '05_Draft: your answers. Load this file in the builder to keep editing.', '',
+          '06_Motions_filed_with_complaint (when present): motions that go in with the complaint, such as a Motion to Expedite (you checked "Expedite"), a Motion to Approve Next Friend and a Motion to Impound (minor cases). Serve them with the summons and complaint. More motions, oppositions and notices for later in the case are on the Motions & Filings page.',
+          'Official forms you still need from the court: the SUMMONS is issued by the clerk after filing (never fill in its seal or signature), and if you cannot afford the fees, the Affidavit of Indigency: ' + D.LINKS.indigency,
+          '05_Draft: your answers and your exhibit files with their descriptions. Load this file in the builder (Load draft file) to keep editing anywhere.', '',
           notes.length ? 'EXHIBIT NOTES:\n- ' + notes.join('\n- ') : ''
         ].join('\n') });
         const blob = await O.zip(files);
@@ -268,9 +307,9 @@
         status('Filing package downloaded.' + (notes.length ? ' Exhibit notes: ' + notes.join(' ') : ''));
       } catch (e) { status('Error: ' + e.message); }
     },
-    navSave: () => { download('public-records-builder-draft.json', JSON.stringify({ tool: 'ma-public-records-complaint-builder', version: 1, saved: new Date().toISOString(), state: form.state }, null, 2), 'application/json'); toast('Draft saved to your downloads. Exhibit files are not included.'); },
+    navSave: async () => { download('public-records-builder-draft.json', await draftJSON(), 'application/json'); toast(evidence.length ? `Draft saved with ${evidence.length} exhibit file${evidence.length === 1 ? '' : 's'}, captions and notes.` : 'Draft saved to your downloads.'); },
     navLoad: () => $('#draftInput').click(),
-    navClear: () => { if (confirm('Clear every answer? Save a draft file first if you want to keep them.')) { evidence.length = 0; form.clear(); toast('Cleared.'); } }
+    navClear: () => { if (confirm('Clear every answer and every exhibit file? Save a draft file first if you want to keep them.')) { evidence.length = 0; EV.clear(); form.clear(); toast('Cleared.'); } }
   };
   document.addEventListener('click', e => {
     const el = e.target.closest('button[id], a[id]'); if (!el || !actions[el.id]) return;
@@ -278,11 +317,29 @@
   });
   $('#draftInput').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return; const r = new FileReader();
-    r.onload = () => { try { const d = JSON.parse(r.result); const st = d.state || d; if (!st || typeof st !== 'object') throw new Error('bad'); form.setState(st); toast('Draft loaded. Re-add exhibit files in Step 8.'); } catch (err) { alert('That file is not a builder draft.'); } };
+    r.onload = async () => {
+      let d, st;
+      try { d = JSON.parse(r.result); st = d.state || d; if (!st || typeof st !== 'object') throw new Error('bad'); } catch (err) { alert('That file is not a builder draft.'); return; }
+      migrate(st); form.setState(st);
+      if (Array.isArray(d.evidence)) {
+        evidence.forEach(x => EV.delFile(x.id)); evidence.length = 0;
+        addFiles(EV.fromDraft(d.evidence), true);
+        toast(`Draft loaded with ${d.evidence.length} exhibit file${d.evidence.length === 1 ? '' : 's'}, captions and notes.`);
+      } else toast(evidence.length ? 'Draft loaded. Your exhibit files on this device were kept.' : 'Draft loaded. This older draft file has no exhibit files; add them in Step 8.');
+    };
     r.readAsText(f); e.target.value = '';
   });
 
+  /* Older drafts: minors used to be captioned by initials. Massachusetts rules do not require that; use the full name. */
+  function migrate(st) {
+    if (st && st.minorInitials !== undefined) { if (!st.plaintiffName && st.minorInitials) st.plaintiffName = st.minorInitials; delete st.minorInitials; if (!st.minorCaptionMode) st.minorCaptionMode = 'full'; }
+    if (st && st.minorImpound !== undefined) delete st.minorImpound;
+    return st;
+  }
+  if (form.state.minorInitials !== undefined || form.state.minorImpound !== undefined) { migrate(form.state); form.save(); }
+
   ready = true;
   form.render();
+  restoreEvidence();
   initHelp(document.querySelector('.side'));
 })();

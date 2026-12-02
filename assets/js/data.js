@@ -7,21 +7,22 @@ window.PRDATA = (function () {
 
   // Superior Court civil clerk locations. Confirm hours/addresses with the official court locator before travelling.
   const COUNTIES = {
-    Barnstable: { court: 'Barnstable County Superior Court', addr: '3195 Main Street, Barnstable, MA 02630', sheriff: 'Barnstable County Sheriff\'s Office — Civil Process Division' },
-    Berkshire:  { court: 'Berkshire County Superior Court', addr: '76 East Street, Pittsfield, MA 01201', sheriff: 'Berkshire County Sheriff\'s Office — Civil Process Division' },
-    Bristol:    { court: 'Bristol County Superior Court', addr: '9 Court Street, Taunton, MA 02780 (civil sessions also sit in Fall River and New Bedford; ask the clerk where civil complaints are accepted)', sheriff: 'Bristol County Sheriff\'s Office — Civil Process Division' },
-    Dukes:      { court: 'Dukes County Superior Court', addr: '81 Main Street, Edgartown, MA 02539', sheriff: 'Dukes County Sheriff\'s Office — Civil Process' },
-    Essex:      { court: 'Essex County Superior Court (J. Michael Ruane Judicial Center)', addr: '56 Federal Street, Salem, MA 01970', sheriff: 'Essex County Sheriff\'s Department — Civil Process Division' },
-    Franklin:   { court: 'Franklin County Superior Court', addr: '43 Hope Street, Greenfield, MA 01301', sheriff: 'Franklin County Sheriff\'s Office — Civil Process Division' },
-    Hampden:    { court: 'Hampden County Superior Court', addr: '50 State Street, Springfield, MA 01103', sheriff: 'Hampden County Sheriff\'s Department — Civil Process Division' },
-    Hampshire:  { court: 'Hampshire County Superior Court', addr: '15 Gothic Street, Northampton, MA 01060', sheriff: 'Hampshire County Sheriff\'s Office — Civil Process Division' },
-    Middlesex:  { court: 'Middlesex County Superior Court', addr: '200 Trade Center, Woburn, MA 01801', sheriff: 'Middlesex Sheriff\'s Office — Civil Process Division' },
-    Nantucket:  { court: 'Nantucket County Superior Court', addr: '16 Broad Street, Nantucket, MA 02554', sheriff: 'Nantucket County Sheriff\'s Office — Civil Process' },
-    Norfolk:    { court: 'Norfolk County Superior Court', addr: '650 High Street, Dedham, MA 02026', sheriff: 'Norfolk County Sheriff\'s Office — Civil Process Division' },
-    Plymouth:   { court: 'Plymouth County Superior Court', addr: '72 Belmont Street, Brockton, MA 02301 (Plymouth County Superior Court also sits at 52 Obery Street, Plymouth; ask the clerk which location takes new civil complaints)', sheriff: 'Plymouth County Sheriff\'s Department — Civil Process Division' },
-    Suffolk:    { court: 'Suffolk County Superior Court (Civil Clerk\'s Office)', addr: 'Suffolk County Courthouse, 3 Pemberton Square, Boston, MA 02108', sheriff: 'Suffolk County Sheriff\'s Department — Civil Process Division' },
-    Worcester:  { court: 'Worcester County Superior Court', addr: '225 Main Street, Worcester, MA 01608', sheriff: 'Worcester County Sheriff\'s Office — Civil Process Division' }
+    Barnstable: { court: 'Barnstable County Superior Court', addr: '3195 Main Street, Barnstable, MA 02630', phone: '(508) 375-6684 (choose the civil clerk option)', email: 'barnstablesuperiorcourtclerk@jud.state.ma.us', sheriff: 'Barnstable County Sheriff\'s Office — Civil Process Division' },
+    Berkshire:  { court: 'Berkshire County Superior Court', addr: '76 East Street, Pittsfield, MA 01201', phone: '(413) 499-7487', email: 'berkshire.clerksoffice@jud.state.ma.us', sheriff: 'Berkshire County Sheriff\'s Office — Civil Process Division' },
+    Bristol:    { court: 'Bristol County Superior Court — New Bedford (civil)', addr: '441 County Street, 1st Floor, New Bedford, MA 02740', phone: '(508) 996-2051', email: '', note: 'New Bedford is the civil-only location for Bristol County Superior Court. The Taunton courthouse (9 Court Street) handles criminal matters.', sheriff: 'Bristol County Sheriff\'s Office — Civil Process Division' },
+    Dukes:      { court: 'Dukes County Superior Court', addr: '81 Main Street, Edgartown, MA 02539', phone: '(508) 627-4668', email: 'dukes.clerksoffice@jud.state.ma.us', sheriff: 'Dukes County Sheriff\'s Office — Civil Process' },
+    Essex:      { court: 'Essex County Superior Court (J. Michael Ruane Judicial Center)', addr: '56 Federal Street, Salem, MA 01970', phone: '(978) 744-5500', email: '', sheriff: 'Essex County Sheriff\'s Department — Civil Process Division' },
+    Franklin:   { court: 'Franklin County Superior Court', addr: '43 Hope Street, Greenfield, MA 01301', phone: '(413) 775-7400', email: 'franklinclerksoffice@jud.state.ma.us', sheriff: 'Franklin County Sheriff\'s Office — Civil Process Division' },
+    Hampden:    { court: 'Hampden County Superior Court', addr: '50 State Street, Springfield, MA 01103', phone: '(413) 735-6016', email: '', sheriff: 'Hampden County Sheriff\'s Department — Civil Process Division' },
+    Hampshire:  { court: 'Hampshire County Superior Court', addr: '15 Gothic Street, Northampton, MA 01060', phone: '(413) 584-5810', email: 'hampshire.clerksoffice@jud.state.ma.us', sheriff: 'Hampshire County Sheriff\'s Office — Civil Process Division' },
+    Middlesex:  { court: 'Middlesex County Superior Court', addr: '200 Trade Center, Woburn, MA 01801', phone: '(781) 939-2700', email: '', sheriff: 'Middlesex Sheriff\'s Office — Civil Process Division' },
+    Nantucket:  { court: 'Nantucket County Superior Court', addr: '16 Broad Street, Nantucket, MA 02554', phone: '(508) 228-2559', email: '', sheriff: 'Nantucket County Sheriff\'s Office — Civil Process' },
+    Norfolk:    { court: 'Norfolk County Superior Court', addr: '650 High Street, Dedham, MA 02026', phone: '(781) 326-1600', email: '', sheriff: 'Norfolk County Sheriff\'s Office — Civil Process Division' },
+    Plymouth:   { court: 'Plymouth County Superior Court', addr: '52 Obery Street, Plymouth, MA 02360', phone: '(508) 747-8400', email: '', note: 'Plymouth County Superior Court also sits at 72 Belmont Street, Brockton (clerk and probation line (508) 583-8250), which mass.gov lists for criminal sessions. Call the Plymouth clerk to confirm where new civil complaints are accepted.', sheriff: 'Plymouth County Sheriff\'s Department — Civil Process Division' },
+    Suffolk:    { court: 'Suffolk County Superior Court (Civil Clerk\'s Office)', addr: 'Suffolk County Courthouse, 3 Pemberton Square, 12th Floor, Boston, MA 02108', phone: '(617) 788-8175', email: '', sheriff: 'Suffolk County Sheriff\'s Department — Civil Process Division' },
+    Worcester:  { court: 'Worcester County Superior Court', addr: '225 Main Street, Worcester, MA 01608', phone: '(508) 831-2300', email: '', sheriff: 'Worcester County Sheriff\'s Office — Civil Process Division' }
   };
+
 
   const LINKS = {
     s10: 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleX/Chapter66/Section10',
@@ -64,6 +65,37 @@ window.PRDATA = (function () {
     nefac: 'https://nefac.org/massachusetts-public-records-caselaw',
     rcfp: 'https://www.rcfp.org/open-government-guide/massachusetts/',
     aclum: 'https://www.aclum.org',
+    selfHelpCivil: 'https://www.mass.gov/representing-yourself-in-a-civil-case',
+    accessFairness: 'https://www.mass.gov/info-details/representing-yourself-in-a-civil-case-i-access-and-fairness',
+    gettingReady: 'https://www.mass.gov/info-details/representing-yourself-in-a-civil-case-v-getting-ready-for-your-day-in-court',
+    startingCase: 'https://www.mass.gov/info-details/representing-yourself-in-a-civil-case-vi-starting-a-civil-case',
+    goingToTrial: 'https://www.mass.gov/info-details/representing-yourself-in-a-civil-case-viii-going-to-trial-in-a-civil-case',
+    settling: 'https://www.mass.gov/info-details/representing-yourself-in-a-civil-case-x-settling-your-case',
+    glossary: 'https://www.mass.gov/info-details/glossary-of-court-terms',
+    ola: 'https://mass.gov/orgs/trial-court-office-of-language-access',
+    olaRequest: 'https://www.mass.gov/info-details/standards-and-procedures-of-the-office-of-language-access-section-800-requesting-interpreter-services',
+    adaFaq: 'https://www.mass.gov/info-details/frequently-asked-questions-about-ada-accessibility-at-the-courts',
+    adaHow: 'https://www.mass.gov/info-details/how-to-request-an-ada-accommodation',
+    adaForm: 'https://www.mass.gov/doc/massachusetts-trial-court-request-form-for-an-accommodation-under-the-americans-with-disabilities-act-tc0035/download',
+    scRules: 'https://www.mass.gov/law-library/massachusetts-superior-court-rules',
+    scRulesPdf: 'https://www.mass.gov/doc/massachusetts-superior-court-rules-and-orders/download',
+    rule9ARoadMap: 'https://www.mass.gov/news/superior-court-rule-9a-road-map',
+    rule9B: 'https://www.mass.gov/superior-court-rules/superior-court-rule-9b-certificates-of-service',
+    scRule17: 'https://www.mass.gov/superior-court-rules/superior-court-rule-17-recording-devices',
+    sjc124: 'https://www.mass.gov/supreme-judicial-court-rules/supreme-judicial-court-rule-124-protection-of-personal-identifying',
+    civRules: 'https://www.mass.gov/law-library/massachusetts-rules-of-civil-procedure',
+    rule5: 'https://www.mass.gov/rules-of-civil-procedure/civil-procedure-rule-5-service-and-filing-of-pleadings-and-other-papers',
+    rule41: 'https://www.mass.gov/rules-of-civil-procedure/civil-procedure-rule-41-dismissal-of-actions',
+    rule54: 'https://www.mass.gov/rules-of-civil-procedure/civil-procedure-rule-54-judgments-costs',
+    rule55: 'https://www.mass.gov/rules-of-civil-procedure/civil-procedure-rule-55-default',
+    rule58: 'https://www.mass.gov/rules-of-civil-procedure/civil-procedure-rule-58-entry-of-judgment',
+    rule60: 'https://www.mass.gov/rules-of-civil-procedure/civil-procedure-rule-60-relief-from-judgment-or-order',
+    mrap4: 'https://www.mass.gov/rules-of-appellate-procedure/appellate-procedure-rule-4-appeal-when-taken',
+    mrapPdf: 'https://www.mass.gov/doc/massachusetts-rules-of-appellate-procedure/download',
+    mrap27_1: 'https://www.mass.gov/rules-of-appellate-procedure/appellate-procedure-rule-271-further-appellate-review',
+    impoundHandbook: 'https://www.mass.gov/handbook/handbook-on-trial-court-rule-viii-the-uniform-rules-of-impoundment-procedure',
+    impoundRule8: 'https://www.mass.gov/trial-court-rules/uniform-rules-on-impoundment-procedure-rule-8-order-of-impoundment',
+    scra: 'https://scra.dmdc.osd.mil/',
     muckrock: 'https://www.muckrock.com/place/united-states-of-america/massachusetts/'
   };
 
@@ -222,5 +254,14 @@ window.PRDATA = (function () {
     return list.map(([n, d]) => { const o = new Date(d); if (o.getDay() === 0) o.setDate(o.getDate() + 1); return [n, o]; });
   }
 
-  return { LAST_UPDATED, COUNTIES, LINKS, DEFENDANT_TYPES, NOT_COVERED, EXEMPTIONS, ISSUES, RESPONSE_STATUS, DELIVERY, SPR_STATUS, EVIDENCE_CATEGORIES, holidays };
+  /* Town or city name -> county, using the full list of 351 municipalities in munis.js. Matches the longest name, so
+     "West Springfield" is not mistaken for "Springfield". */
+  function countyOf(text) {
+    const M = window.PRMUNIS; if (!M || !text) return null;
+    const t = ' ' + String(text).toLowerCase().replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    let best = null;
+    Object.keys(M).forEach(county => M[county].forEach(raw => { const town = raw.replace('*', ''); const k = ' ' + town.toLowerCase() + ' '; if (t.includes(k) && (!best || town.length > best.town.length)) best = { town, county, city: raw.endsWith('*') }; }));
+    return best;
+  }
+  return { countyOf, LAST_UPDATED, COUNTIES, LINKS, DEFENDANT_TYPES, NOT_COVERED, EXEMPTIONS, ISSUES, RESPONSE_STATUS, DELIVERY, SPR_STATUS, EVIDENCE_CATEGORIES, holidays };
 })();

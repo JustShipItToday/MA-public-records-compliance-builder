@@ -11,6 +11,8 @@ window.PR = (function () {
     ['spr.html', 'spr', '📨 SPR Appeal Builder'],
     ['primer.html', 'primer', '📚 Public Records Law Primer'],
     ['guide.html', 'guide', '🧭 Filing, Service & Tracking'],
+    ['motions.html', 'motions', '⚖️ Motions & Filings'],
+    ['court.html', 'court', '🎤 Court Day'],
     ['faq.html', 'faq', '❓ FAQ']
   ];
 

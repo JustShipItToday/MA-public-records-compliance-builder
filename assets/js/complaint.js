@@ -49,7 +49,8 @@ window.PRComplaint = (function () {
     const one = reqs.length <= 1;
     const isMinor = !!s.isMinor;
     const pName = clean(s.plaintiffName);
-    const minorCaption = isMinor ? `${clean(s.minorInitials) || pName}, a minor, by next friend ${clean(s.nextFriendName)}` : '';
+    const minorCaption = isMinor ? captionName(s) : '';
+    const mName = minorShort(s);
     const plaintiffCaption = isMinor ? minorCaption : pName;
     const P = 'Plaintiff'; const Dn = 'Defendant';
     const defName = clean(s.defName);
@@ -77,11 +78,11 @@ window.PRComplaint = (function () {
     /* Parties */
     add('h', 'PARTIES');
     if (isMinor) {
-      np(`${P} ${clean(s.minorInitials)} is a minor${s.minorAge ? ' who is ' + s.minorAge + ' years old' : ''} and is identified in this Complaint by initials to protect the minor's privacy`);
+      np(`${P} ${mName} is a minor${s.minorAge ? ' who is ' + s.minorAge + ' years old' : ''}${s.minorCaptionMode === 'order' ? ` and is identified in this Complaint as permitted by order of this Court${s.minorOrderDate ? ' entered ' + longDate(s.minorOrderDate) : ''}` : ''}`);
       const rel = pick(s, 'nextFriendRelation', [['parent', 'parent'], ['guardian', 'court-appointed guardian'], ['relative', 'relative'], ['gal', 'guardian ad litem']]);
-      np(`${clean(s.nextFriendName)}${rel ? ', the ' + rel.toLowerCase() + ' of ' + clean(s.minorInitials) + ',' : ''} brings this action as next friend of the minor pursuant to Mass. R. Civ. P. 17(b), and resides at ${clean(s.plaintiffAddress)}`);
-      if (s.minorWhoRequested === 'minor') np(`${clean(s.minorInitials)} submitted the public records request${one ? '' : 's'} at issue and is a "requestor" entitled to bring this action under G.L. c. 66, § 10A(c)`);
-      else if (s.minorWhoRequested === 'both') np(`${clean(s.minorInitials)} and ${clean(s.nextFriendName)} jointly submitted the public records request${one ? '' : 's'} at issue`);
+      np(`${clean(s.nextFriendName)}${rel ? ', the ' + rel.toLowerCase() + ' of ' + mName + ',' : ''} brings this action as next friend of the minor pursuant to Mass. R. Civ. P. 17(b), and resides at ${clean(s.plaintiffAddress)}`);
+      if (s.minorWhoRequested === 'minor') np(`${mName} submitted the public records request${one ? '' : 's'} at issue and is a "requestor" entitled to bring this action under G.L. c. 66, § 10A(c)`);
+      else if (s.minorWhoRequested === 'both') np(`${mName} and ${clean(s.nextFriendName)} jointly submitted the public records request${one ? '' : 's'} at issue`);
     } else {
       const kind = s.plaintiffKind;
       if (['news', 'nonprofit', 'business', 'other'].includes(kind) && s.plaintiffOrgRole) np(`${P} ${pName} is ${endP(s.plaintiffOrgRole).replace(/\.$/, '')}, with a mailing address of ${clean(s.plaintiffAddress)}`);
@@ -117,7 +118,7 @@ window.PRComplaint = (function () {
     reqs.forEach((r, i) => {
       const label = one ? 'the Request' : `Request ${i + 1}`;
       const how = pick(r, 'method', D.DELIVERY);
-      np(`On ${longDate(r.sentDate) || 'the date shown in the attached exhibit'}, ${isMinor && s.minorWhoRequested === 'minor' ? clean(s.minorInitials) : P} submitted a written public records request under G.L. c. 66, § 10${r.sentTo ? ' to ' + clean(r.sentTo) : ''}${how ? ' by ' + how.charAt(0).toLowerCase() + how.slice(1) : ''}${r.tracking ? ' (reference no. ' + clean(r.tracking) + ')' : ''} (${one ? 'the "Request"' : '"Request ' + (i + 1) + '"'})`);
+      np(`On ${longDate(r.sentDate) || 'the date shown in the attached exhibit'}, ${isMinor && s.minorWhoRequested === 'minor' ? mName : P} submitted a written public records request under G.L. c. 66, § 10${r.sentTo ? ' to ' + clean(r.sentTo) : ''}${how ? ' by ' + how.charAt(0).toLowerCase() + how.slice(1) : ''}${r.tracking ? ' (reference no. ' + clean(r.tracking) + ')' : ''} (${one ? 'the "Request"' : '"Request ' + (i + 1) + '"'})`);
       np(`${label.charAt(0).toUpperCase() + label.slice(1)} concerned ${clean(r.subject)}${r.dateRange ? ' for the period ' + clean(r.dateRange) : ''}. It sought the following records: "${clean(r.text)}"`);
       if (r.receivedDate) {
         const proof = pick(r, 'receiptProof', [['ack', "Defendant's own acknowledgment"], ['portal', 'the records portal confirmation'], ['sent', "Plaintiff's sent message to the posted records address"], ['certified', 'certified mail tracking'], ['hand', 'a date-stamped copy'], ['muckrock', 'the MuckRock delivery record']]);
@@ -328,13 +329,24 @@ window.PRComplaint = (function () {
     return B;
   }
 
+  /* Minor captions use the minor's full legal name (Mass. R. Civ. P. 17(b)), unless a court order allows initials or a pseudonym. */
+  function minorShort(s) { return clean(s.minorCaptionMode === 'order' && s.minorCaptionName ? s.minorCaptionName : s.plaintiffName); }
+  function nextFriendPhrase(s) {
+    const r = s.nextFriendRelation;
+    return r === 'gal' ? 'guardian ad litem' : r === 'guardian' ? 'guardian and next friend' : r === 'parent' ? 'parent and next friend' : 'next friend';
+  }
+  function captionName(s) {
+    if (!s.isMinor) return clean(s.plaintiffName);
+    return `${minorShort(s)}, a minor, by ${nextFriendPhrase(s)}, ${clean(s.nextFriendName)}`;
+  }
+
   function sigInfo(s) {
     const isMinor = !!s.isMinor;
     const atty = ['self_attorney', 'attorney_for_client', 'represented'].includes(s.repMode);
     const lines = [];
     let by = '';
     if (atty) {
-      const who = isMinor ? `${clean(s.minorInitials)}, a minor, by next friend ${clean(s.nextFriendName)}` : clean(s.plaintiffName);
+      const who = isMinor ? captionName(s) : clean(s.plaintiffName);
       by = s.repMode === 'self_attorney' ? `${who}, pro se` : `${who},\nBy counsel,`;
       lines.push(`${clean(s.attyName)} (BBO No. ${clean(s.attyBBO)})`);
       if (s.attyFirm) lines.push(clean(s.attyFirm));
@@ -342,7 +354,7 @@ window.PRComplaint = (function () {
       if (s.attyPhone) lines.push(clean(s.attyPhone));
       if (s.attyEmail) lines.push(clean(s.attyEmail));
     } else {
-      by = isMinor ? `${clean(s.minorInitials)}, a minor,\nBy next friend` : 'Plaintiff, self-represented';
+      by = isMinor ? `${minorShort(s)}, a minor,\nBy ${nextFriendPhrase(s)}` : 'Plaintiff, self-represented';
       lines.push(isMinor ? clean(s.nextFriendName) : clean(s.plaintiffName));
       lines.push(clean(s.plaintiffAddress));
       if (s.plaintiffPhone) lines.push(clean(s.plaintiffPhone));
@@ -356,7 +368,7 @@ window.PRComplaint = (function () {
     const out = [];
     B.forEach(b => {
       if (b.t === 'caption') {
-        out.push('COMMONWEALTH OF MASSACHUSETTS', '', `${(b.county || '').toUpperCase()}, ss.                    SUPERIOR COURT DEPARTMENT`, '                                    CIVIL ACTION NO. ______________', '');
+        out.push('COMMONWEALTH OF MASSACHUSETTS', '', `${(b.county || '').toUpperCase()}, ss.                    SUPERIOR COURT DEPARTMENT`, '                                    CIVIL ACTION NO. ' + (b.docket || '______________'), '');
         out.push(b.plaintiff + ',', '        Plaintiff,', '', 'v.', '', b.defendants.join(' and\n') + ',', '        ' + (b.plural ? 'Defendants.' : 'Defendant.'), '');
       } else if (b.t === 'title') out.push(b.text, '');
       else if (b.t === 'h') out.push('', b.text, '');
@@ -364,7 +376,8 @@ window.PRComplaint = (function () {
       else if (b.t === 'np') out.push(`${b.n}. ${b.text}`, '');
       else if (b.t === 'li') out.push(`  ${b.mark}. ${b.text}`);
       else if (b.t === 'p') out.push(b.text, '');
-      else if (b.t === 'sig') out.push('', 'Respectfully submitted,', b.by, '', '______________________________ (signature)', ...b.lines, 'Dated: ____________________');
+      else if (b.t === 'pb') out.push('', '----------------------------------------------------------------------', '');
+      else if (b.t === 'sig') out.push('', ...(b.lead === '' ? [] : [b.lead || 'Respectfully submitted,']), ...(b.by ? [b.by] : []), '', '______________________________ (signature)', ...b.lines, ...(b.noDate === true ? [] : ['Dated: ' + (b.date || '____________________')]));
       else if (b.t === 'verify') out.push('', 'VERIFICATION', `I, ${b.name}, declare under the penalties of perjury that I have read the foregoing Verified Complaint and that the facts stated in it are true to the best of my personal knowledge, except for those stated on information and belief, which I believe to be true.`, '', '______________________________', b.name, 'Dated: ____________________');
     });
     if (exhibits && exhibits.length) { out.push('', 'EXHIBITS'); exhibits.forEach(e => out.push(`Exhibit ${e.label}: ${e.desc}`)); }
@@ -379,7 +392,7 @@ window.PRComplaint = (function () {
     req(s.plaintiffName, 'Step 1: plaintiff name');
     req(s.plaintiffAddress, 'Step 1: mailing address');
     if (['self_attorney', 'attorney_for_client', 'represented'].includes(s.repMode)) { req(s.attyName, 'Step 1: attorney name'); req(s.attyBBO, 'Step 1: BBO number'); }
-    if (s.isMinor) { req(s.minorInitials, 'Step 1b: minor\'s initials'); req(s.nextFriendName, 'Step 1b: next friend\'s name'); req(s.minorWhoRequested, 'Step 1b: who submitted the request'); req(s.nextFriendIsLawyer, 'Step 1b: is the next friend an attorney'); req(s.parentEmployed, 'Step 1b: parent employment question'); }
+    if (s.isMinor) { req(s.minorCaptionMode, 'Step 1b: how the minor appears in the caption'); if (s.minorCaptionMode === 'order') req(s.minorCaptionName, 'Step 1b: initials or pseudonym allowed by the order'); else if (/^\s*([A-Za-z]\.?\s*){1,4}\s*$/.test(s.plaintiffName || '')) m.push('Step 1: enter the minor\'s full legal name (initials need a court order)'); req(s.nextFriendName, 'Step 1b: next friend\'s name'); req(s.minorWhoRequested, 'Step 1b: who submitted the request'); req(s.nextFriendIsLawyer, 'Step 1b: is the next friend an attorney'); req(s.parentEmployed, 'Step 1b: parent employment question'); }
     req(s.defType, 'Step 2: type of government body');
     req(s.defName, 'Step 2: defendant name');
     req(s.defAddress, 'Step 2: defendant address');
@@ -396,5 +409,5 @@ window.PRComplaint = (function () {
     return m;
   }
 
-  return { build, toText, missing, defInfo, feeMax, deadlines, sigInfo };
+  return { build, toText, missing, defInfo, feeMax, deadlines, sigInfo, captionName, minorShort, nextFriendPhrase };
 })();

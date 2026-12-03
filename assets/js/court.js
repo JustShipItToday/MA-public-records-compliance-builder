@@ -17,7 +17,8 @@
   /* Fill names into the scripts on the page. */
   if (have) {
     const me = s.isMinor ? s.nextFriendName : s.plaintiffName;
-    document.querySelectorAll('.fill-me').forEach(e => { e.textContent = me; });
+    document.querySelectorAll('.fill-mec').forEach(e => { e.textContent = me + ', '; });
+    document.querySelectorAll('.fill-intro').forEach(e => { e.textContent = me + ','; });
     document.querySelectorAll('.fill-case').forEach(e => { e.textContent = caption; });
   }
   if (docket) { document.querySelectorAll('.fill-docket').forEach(e => { e.textContent = ', number ' + docket; }); document.querySelectorAll('.fill-dk').forEach(e => { e.textContent = docket; }); }
@@ -154,7 +155,7 @@
   </svg>`;
 
   /* ---------- affirmations ---------- */
-  const AFF = ['I got this. 💪', 'You are smart. You\'ve already done a mini-win by getting to this point. 🏅', 'I did the work. I know my case better than anyone in this room.', 'The law is on my side: every record is presumed public, and the burden is on them.', 'I am allowed to take my time. Pauses are power.', 'I am allowed to ask questions. Asking is strength, not weakness.', 'I speak calmly, slowly and clearly. The judge is listening.', 'I don\'t have to be perfect. I have to be prepared, and I am.', 'Whatever happens today, I stood up for the public\'s right to know. That matters.', 'I belong in this courtroom. Courts are for people like me.', 'Breathe in for four. Hold for four. Out for six. I\'m steady.', 'I already won something today: I showed up.'];
+  const AFF = ['I got this. 💪', 'You are smart. This might be scary, but you\'ve already done a mini-win by getting to this point. 🏅', 'I did the work. I know my case better than anyone in this room.', 'The law is on my side: every record is presumed public, and the burden is on them.', 'I am allowed to take my time. Pauses are power.', 'I am allowed to ask questions. Asking is strength, not weakness.', 'I speak calmly, slowly and clearly. The judge is listening.', 'I don\'t have to be perfect. I have to be prepared, and I am.', 'Whatever happens today, I stood up for the public\'s right to know. That matters.', 'I belong in this courtroom. Courts are for people like me.', 'Breathe in for four. Hold for four. Out for six. I\'m steady.', 'I already won something today: I showed up.'];
   $('#affirmBox').innerHTML = AFF.map(a => `<p class="aff">${esc(a)}</p>`).join('');
 
   /* ---------- phrases ---------- */

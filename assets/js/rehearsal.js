@@ -92,6 +92,7 @@ window.PRRehearsal = (function () {
     w.p(`A practice hearing on ${f.what} in ${c.caption}, as if in the ${f.court}. Plan 60 to 75 minutes. Your job: set the room, keep time, run the rounds, keep score, and lead the debrief. You may also play the court officer and the session clerk.`);
     w.h2('Cast');
     ['Judge (Judge packs 1 and 2). Sits highest. Has the gavel.', 'Opposing counsel (Opposing counsel packs 1 to 3). Plays the government\'s lawyer. Tough, sometimes unfair, on purpose.', `Plaintiff: ${f.plaintiff}. Brings their binder, printables and kit as if it were the real day.`, 'Court officer / session clerk (you, or another friend): calls "All rise," calls the case, keeps order.', 'Timekeeper and scorer (you).'].forEach(t => w.bullet(t));
+    w.p('Only one friend available? That works. They play the judge first (Judge packs), then switch "hats" and play opposing counsel (Opposing counsel packs), and you skip the clerk lines. In person is best; a video call works too.', { italic: true });
     w.h2('Room layout (set it up like this)');
     w.need(270); const top = w.y - 10; const M = w.M;
     w.rect(M + 180, top - 40, 144, 36, 'JUDGE\'S BENCH (highest seat; gavel here)', window.PDFLib.rgb(0.85, 0.9, 0.98));
